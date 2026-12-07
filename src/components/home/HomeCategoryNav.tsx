@@ -66,38 +66,36 @@ export default function HomeCategoryNav() {
           </div>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {currentItems.map((item) => {
             const defaultImage =
               categoryImages[item.slug] ?? `/generated/home/category-${item.slug}.webp`;
-            const cardClassName =
-              "group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:border-amber-300 hover:shadow-xl";
+            const cardClassName = "group flex flex-col";
 
             const cardBody = (
               <>
-                <div className="relative h-36 overflow-hidden sm:h-40">
+                <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
                   <EditableImage
                     path={`categories.images.${item.slug}`}
                     src={defaultImage}
                     alt={item.title}
                     className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent opacity-70" />
                 </div>
-                <div className="flex flex-1 flex-col gap-2 p-5">
-                  <h3 className="text-sm font-semibold text-slate-900 group-hover:text-amber-600">
+                <div className="mt-5 flex flex-1 flex-col">
+                  <h3 className="text-base font-semibold text-slate-900 transition group-hover:text-amber-600">
                     {item.title}
                   </h3>
-                  <p className="line-clamp-2 text-xs leading-relaxed text-slate-500">
+                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-500">
                     <EditableText
                       path={`categories.taglines.${item.slug}`}
                       value={DEFAULT_TAGLINES[item.slug] ?? defaultTagline}
                     />
                   </p>
-                  <span className="mt-auto inline-flex items-center pt-2 text-xs font-medium text-amber-600 group-hover:text-amber-700">
+                  <span className="mt-4 inline-flex items-center text-sm font-medium text-amber-600 transition group-hover:text-amber-700">
                     <EditableText path="categories.viewDetails" value="View service details" />
                     <svg
-                      className="ml-1 h-3 w-3 transition-transform group-hover:translate-x-0.5"
+                      className="ml-1.5 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
