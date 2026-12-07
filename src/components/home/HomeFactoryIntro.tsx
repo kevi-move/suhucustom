@@ -210,7 +210,7 @@ export default function HomeFactoryIntro() {
             </div>
           </div>
 
-          <div className="relative aspect-[2/1] overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 sm:aspect-[16/10]">
+          <div className="relative aspect-[2/1] overflow-hidden bg-slate-950 sm:aspect-[16/10]">
             <EditableImage
               path="factoryIntro.mapImage"
               src="/brand/factory-world-map.svg"
