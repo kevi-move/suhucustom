@@ -21,6 +21,7 @@ interface PageContentForm {
 const PAGE_LABELS: Record<EditablePageSlug, string> = {
   "/": "\u9996\u9875",
   "/services": "\u670d\u52a1\u9875",
+  "/our-factory": "工厂网络 (Our Factory)",
   "/about-us": "\u5173\u4e8e\u6211\u4eec (About Us)",
   "/contact-us": "Contact Us",
   "/blog": "Blog \u805a\u5408\u9875",

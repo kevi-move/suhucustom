@@ -32,3 +32,10 @@
   .details h2 { font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .photo { animation: none; } .thumbnail { transition: none; } }
+
+.hero { position: relative; }
+.heroBackground { position: absolute; inset: 0; }
+.heroBackground img { filter: brightness(.65); }
+.heroInner { position: relative; pointer-events: none; padding-bottom: 72px; }
+.heroInner h1, .heroInner p { pointer-events: auto; }
+.details input { color: #fff !important; }

@@ -163,3 +163,13 @@ export const factories = [
     ]
   }
 ] as const;
+
+export const OUR_FACTORY_DEFAULTS: Record<string, unknown> = {
+  hero: { title: "OUR MANUFACTURING NETWORK", subtitle: factorySubtitle, image: "/our-factory/banner.svg" },
+  factories: Object.fromEntries(factories.map((factory) => [factory.id, {
+    title: factory.title,
+    description: factory.description,
+    location: "Dongguan Humen",
+    images: Object.fromEntries(factory.images.map((image, index) => [`image${index + 1}`, image.src])),
+  }])),
+};

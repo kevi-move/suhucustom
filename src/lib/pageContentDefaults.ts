@@ -1,12 +1,14 @@
+import { OUR_FACTORY_DEFAULTS } from "@/lib/ourFactory";
 import { ABOUT_US_DEFAULTS, FAQ_DEFAULTS } from "@/lib/aboutUsDefaults";
 import { deepMerge } from "@/lib/deepMerge";
 
-export type EditablePageSlug = "/" | "/services" | "/about-us" | "/contact-us" | "/blog";
+export type EditablePageSlug = "/" | "/services" | "/about-us" | "/our-factory" | "/contact-us" | "/blog";
 
-export const CMS_PAGE_SLUGS: EditablePageSlug[] = ["/", "/services", "/about-us", "/contact-us", "/blog"];
+export const CMS_PAGE_SLUGS: EditablePageSlug[] = ["/", "/services", "/about-us", "/our-factory", "/contact-us", "/blog"];
 
 /** English defaults for CMS-backed page copy (used for display + DeepL bootstrap). */
 export const PAGE_CONTENT_DEFAULTS: Record<EditablePageSlug, Record<string, unknown>> = {
+  "/our-factory": OUR_FACTORY_DEFAULTS,
   "/": {
     hero: {
       eyebrow: "Custom Apparel Manufacturing",
