@@ -23,14 +23,13 @@ function ServicesMegaMenu({
 
   return (
     <div
-      className="fixed inset-x-0 top-16 z-50 flex justify-center px-4 pt-3 sm:px-6 lg:px-8"
+      id="services-mega-menu"
+      className="fixed inset-x-0 top-16 z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-y border-slate-200 bg-white shadow-xl shadow-slate-900/10"
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
     >
-      <div className="before:absolute before:inset-x-0 before:-top-3 before:h-3 before:content-['']">
-        <div className="w-full max-w-6xl rounded-2xl border border-slate-200 bg-white p-8 shadow-2xl shadow-slate-200/60 ring-1 ring-slate-900/5">
-          {children}
-        </div>
+      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(220px,0.95fr)_3fr] gap-10 px-8 py-10 xl:gap-14 xl:py-12">
+        {children}
       </div>
     </div>
   );
@@ -67,6 +66,8 @@ export default function Header() {
   const [blogOpen, setBlogOpen] = useState(false);
   const [companyOpen, setCompanyOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const servicesRef = useRef<HTMLDivElement>(null);
+  const servicesButtonRef = useRef<HTMLButtonElement>(null);
   const megaCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const openMegaMenu = () => {
@@ -83,6 +84,25 @@ export default function Header() {
       if (megaCloseTimer.current) clearTimeout(megaCloseTimer.current);
     };
   }, []);
+
+  useEffect(() => {
+    if (!megaOpen) return;
+    const dismiss = (event: PointerEvent) => {
+      if (!servicesRef.current?.contains(event.target as Node)) setMegaOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMegaOpen(false);
+        servicesButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [megaOpen]);
 
   const companyLinks = publishedCompanyDropdownItems;
   const navLinkClass =
@@ -111,28 +131,64 @@ export default function Header() {
 
           <div
             className="relative"
+            ref={servicesRef}
             onMouseEnter={openMegaMenu}
             onMouseLeave={closeMegaMenu}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setMegaOpen(false);
+            }}
           >
-            <button className={`flex items-center gap-1 ${navLinkClass}`}>
+            <button
+              ref={servicesButtonRef}
+              type="button"
+              aria-expanded={megaOpen}
+              aria-controls="services-mega-menu"
+              onClick={() => {
+                if (megaCloseTimer.current) clearTimeout(megaCloseTimer.current);
+                setMegaOpen((open) => !open);
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "ArrowDown") {
+                  event.preventDefault();
+                  openMegaMenu();
+                }
+              }}
+              className={`flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-amber-600 ${megaOpen ? "bg-amber-50 text-amber-800" : "text-slate-600 hover:bg-amber-50 hover:text-amber-800"}`}
+            >
               {t("nav.services", "Services")}
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
             </button>
             <ServicesMegaMenu open={megaOpen} onMouseEnter={openMegaMenu} onMouseLeave={closeMegaMenu}>
-              <div className="grid grid-cols-2 gap-x-10 gap-y-8 lg:grid-cols-4">
+              <div className="flex flex-col items-start bg-amber-50/80 p-6 xl:p-7">
+                <h2 className="text-3xl font-semibold tracking-tight text-slate-900">
+                  {t("nav.servicesIntro.title", "Our Services")}
+                </h2>
+                <p className="mt-5 text-base leading-7 text-slate-600">
+                  {t("nav.servicesIntro.description", "Custom apparel manufacturing for your brand, from everyday essentials to specialized products.")}
+                </p>
+                <a
+                  href="https://www.suhucustom.com/contact-us/"
+                  onClick={() => setMegaOpen(false)}
+                  className="mt-8 inline-flex rounded-full bg-amber-500 px-6 py-3 text-base font-semibold text-slate-950 transition-colors hover:bg-amber-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-700"
+                >
+                  {t("nav.servicesIntro.quote", "Get A Quote")}
+                </a>
+              </div>
+              <div className="grid grid-cols-4 gap-x-6 xl:gap-x-8">
                 {publishedServiceGroups.map((group) => (
                   <div key={group.titleEn} className="min-w-0">
-                    <h3 className="border-b border-slate-100 pb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-900">
+                    <h3 className="min-h-12 text-sm font-semibold leading-6 text-amber-800">
                       {t(`nav.group.${group.titleEn}`, group.titleEn)}
                     </h3>
-                    <ul className="mt-4 space-y-1">
+                    <ul className="mt-3">
                       {group.items.map((item) => (
                         <li key={item.slug}>
                           <Link
                             href={localizePath(`/services/${item.slug}`)}
-                            className="block rounded-lg px-3 py-2 text-sm text-slate-600 transition hover:bg-amber-50 hover:text-amber-700"
+                            onClick={() => setMegaOpen(false)}
+                            className="flex min-h-16 items-center border-b border-slate-200 px-2 py-4 text-base leading-6 text-slate-700 transition-colors hover:bg-amber-50 hover:text-amber-800 focus-visible:bg-amber-50 focus-visible:outline-2 focus-visible:outline-amber-600"
                           >
                             {t(`nav.service.${item.slug}`, item.nameEn)}
                           </Link>
@@ -256,26 +312,36 @@ export default function Header() {
       </nav>
 
       {mobileOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 py-4 lg:hidden">
+        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-slate-200 bg-white px-4 py-4 lg:hidden">
           <div className="mx-auto max-w-7xl space-y-1">
             <Link href={localizePath("/")} className={mobileLinkClass} onClick={() => setMobileOpen(false)}>
               {t("nav.home", "Home")}
             </Link>
-            <Link href={localizePath("/services")} className={mobileLinkClass} onClick={() => setMobileOpen(false)}>
-              {t("nav.services", "Services")}
-            </Link>
-            {publishedServiceGroups.flatMap((group) =>
-              group.items.map((item) => (
-                <Link
-                  key={item.slug}
-                  href={localizePath(`/services/${item.slug}`)}
-                  className="block rounded-md py-1.5 pl-6 pr-3 text-sm text-slate-600 hover:text-amber-600"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {t(`nav.service.${item.slug}`, item.nameEn)}
-                </Link>
-              ))
-            )}
+            <details>
+              <summary className={`${mobileLinkClass} cursor-pointer`}>{t("nav.services", "Services")}</summary>
+              <div className="my-2 space-y-1 border-l-2 border-amber-200 pl-3">
+                {publishedServiceGroups.map((group) => (
+                  <details key={group.titleEn}>
+                    <summary className="cursor-pointer rounded-md px-3 py-3 text-sm font-semibold text-amber-800 hover:bg-amber-50">
+                      {t(`nav.group.${group.titleEn}`, group.titleEn)}
+                    </summary>
+                    {group.items.map((item) => (
+                      <Link
+                        key={item.slug}
+                        href={localizePath(`/services/${item.slug}`)}
+                        className="block border-b border-slate-100 py-3 pl-6 pr-3 text-base text-slate-600 hover:bg-amber-50 hover:text-amber-800"
+                        onClick={() => setMobileOpen(false)}
+                      >
+                        {t(`nav.service.${item.slug}`, item.nameEn)}
+                      </Link>
+                    ))}
+                  </details>
+                ))}
+                <a href="https://www.suhucustom.com/contact-us/" onClick={() => setMobileOpen(false)} className="my-3 inline-flex rounded-full bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-amber-400">
+                  {t("nav.servicesIntro.quote", "Get A Quote")}
+                </a>
+              </div>
+            </details>
             {publishedCustomizationItems.length > 0 && (
               <>
                 <Link
