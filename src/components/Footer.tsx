@@ -89,6 +89,14 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
+                    href={localizePath("/our-factory")}
+                    className="text-sm text-slate-400 transition hover:text-white"
+                  >
+                    {t("footer.link.factory", "Our Factory")}
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href={localizePath("/blog")}
                     className="text-sm text-slate-400 transition hover:text-white"
                   >

@@ -50,6 +50,11 @@ export function buildMetadata(
 }
 
 export const STATIC_SEO: Record<string, SeoDefaults> = {
+  "/our-factory": {
+    title: `Our Manufacturing Network | ${BRAND}`,
+    description: "Explore our garment production facility and specialized manufacturing partners in Humen, Dongguan for custom T-shirts, hoodies, denim, outerwear, and activewear.",
+    keywords: [...BASE_KEYWORDS, "apparel manufacturing network"],
+  },
   "/": {
     title: `${BRAND} | Custom Apparel Manufacturer & Clothing Factory China`,
     description:

@@ -192,18 +192,23 @@ export default function Header() {
             </DropdownPanel>
           </div>
 
-          <Link href={localizePath("/about-us")} className={navLinkClass}>
-            {t("footer.link.about", "About Us")}
-          </Link>
-
           {companyLinks.length > 0 && (
           <div
             className="relative"
             onMouseEnter={() => setCompanyOpen(true)}
             onMouseLeave={() => setCompanyOpen(false)}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setCompanyOpen(false);
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") {
+                setCompanyOpen(false);
+                event.currentTarget.querySelector("button")?.focus();
+              }
+            }}
           >
-            <button className={`flex items-center gap-1 ${navLinkClass}`}>
-              {t("nav.resource", "Resource")}
+            <button type="button" aria-expanded={companyOpen} onClick={() => setCompanyOpen((open) => !open)} className={`flex items-center gap-1 ${navLinkClass}`}>
+              {t("nav.company", "Company")}
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
@@ -212,6 +217,7 @@ export default function Header() {
               {companyLinks.map((item) => (
                 <Link
                   key={item.href}
+                  onClick={() => setCompanyOpen(false)}
                   href={localizePath(item.href)}
                   className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-amber-600"
                 >
@@ -294,19 +300,23 @@ export default function Header() {
             <Link href={localizePath("/blog")} className={mobileLinkClass} onClick={() => setMobileOpen(false)}>
               {t("nav.blog", "Blog")}
             </Link>
-            <Link href={localizePath("/about-us")} className={mobileLinkClass} onClick={() => setMobileOpen(false)}>
-              {t("footer.link.about", "About Us")}
-            </Link>
-            {companyLinks.map((item) => (
-              <Link
-                key={item.href}
-                href={localizePath(item.href)}
-                className={mobileLinkClass}
-                onClick={() => setMobileOpen(false)}
-              >
-                {t(`nav.company.${item.href}`, item.label)}
-              </Link>
-            ))}
+            <details className="group">
+              <summary className={`${mobileLinkClass} cursor-pointer`}>
+                {t("nav.company", "Company")}
+              </summary>
+              <div className="pl-4">
+                {companyLinks.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={localizePath(item.href)}
+                    className={mobileLinkClass}
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {t(`nav.company.${item.href}`, item.label)}
+                  </Link>
+                ))}
+              </div>
+            </details>
             <Link href={localizePath("/contact-us")} className={mobileLinkClass} onClick={() => setMobileOpen(false)}>
               {t("nav.contact", "Contact Us")}
             </Link>

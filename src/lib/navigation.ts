@@ -79,7 +79,7 @@ export const mainNavItems = [
 
 export const companyDropdownItems = [
   { href: "/about-us/", label: "About Us" },
-  { href: "/company/case-studies/", label: "Case Studies" },
+  { href: "/our-factory/", label: "Our Factory" },
 ];
 
 /** Footer Services column — curated subset only. */
@@ -114,10 +114,8 @@ export const publishedServiceGroups = getPublishedServiceGroups();
 /** Header customization dropdown (published only). */
 export const publishedCustomizationItems = getPublishedCustomizationItems();
 
-/** Header Resource dropdown, excluding About Us (top-level link). */
-export const publishedCompanyDropdownItems = getPublishedCompanyDropdownItems().filter(
-  (item) => item.href.replace(/\/+$/, "") !== "/about-us"
-);
+/** Header Company dropdown. */
+export const publishedCompanyDropdownItems = getPublishedCompanyDropdownItems();
 
 export function getFooterServices(): ServiceItem[] {
   const all = serviceGroups.flatMap((group) => group.items);
