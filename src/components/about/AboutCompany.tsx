@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { EditableImage, EditableText } from "@/components/cms";
-import { ABOUT_US_PLACEHOLDER } from "@/lib/aboutUsDefaults";
+import { ABOUT_US_PLACEHOLDER, ABOUT_REFRESH } from "@/lib/aboutUsDefaults";
+import { useCMS } from "@/contexts/CMSContext";
 import { resolveImageSrc } from "@/lib/imageFallback";
 
 const STATS = [
@@ -86,10 +87,7 @@ function useCountUp(target: number, active: boolean, durationMs = 1400) {
   const [value, setValue] = useState(0);
 
   useEffect(() => {
-    if (!active) {
-      setValue(0);
-      return;
-    }
+    if (!active) return;
 
     let frame = 0;
     const start = performance.now();
@@ -107,7 +105,7 @@ function useCountUp(target: number, active: boolean, durationMs = 1400) {
     return () => cancelAnimationFrame(frame);
   }, [active, target, durationMs]);
 
-  return value;
+  return active ? value : 0;
 }
 
 function StatTag({
@@ -143,6 +141,8 @@ function StatTag({
 }
 
 export default function AboutCompany() {
+  const [openCapability, setOpenCapability] = useState<number | null>(0);
+  const { isEditMode } = useCMS();
   const visualRef = useRef<HTMLDivElement>(null);
   const [statsActive, setStatsActive] = useState(false);
 
@@ -168,23 +168,32 @@ export default function AboutCompany() {
     <section className="bg-white py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-          <div className="max-w-xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-amber-600">
-              <EditableText path="company.eyebrow" value="About the Company" />
-            </p>
-            <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-              <EditableText
-                path="company.title"
-                value="Learn More about our company"
-              />
+          <div className="max-w-xl [&_input]:text-white">
+            <h2 className="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">
+              <EditableText path="refresh.companyTitle" value={ABOUT_REFRESH.companyTitle} />
             </h2>
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-slate-600 sm:text-[17px]">
-              <p>
-                <EditableText
-                  path="company.body"
-                  value="Founded in 2025, SuhuCustom is based in Humen, Dongguan, China, with a 50-square-meter workshop and a team backed by 5 years of marketing experience and 10 years of international trade experience. Beyond our own workshop, we manage a network of manufacturing suppliers to support different product types, order volumes, and production requirements."
-                />
-              </p>
+            <p className="mt-5 text-base leading-7 text-slate-600">
+              <EditableText path="refresh.companyIntro" value={ABOUT_REFRESH.companyIntro} />
+            </p>
+            <div className="mt-7 divide-y divide-slate-200">
+              {ABOUT_REFRESH.capabilities.map((item, index) => {
+                const open = isEditMode || openCapability === index;
+                return (
+                  <div key={index} className="py-4">
+                    <h3 className="flex items-center gap-3 text-base font-semibold text-slate-900">
+                      {isEditMode ? <EditableText path={`refresh.capabilities[${index}].title`} value={item.title} /> : (
+                        <button type="button" id={`capability-trigger-${index}`} aria-expanded={open} aria-controls={`capability-${index}`} onClick={() => setOpenCapability(open ? null : index)} className="flex w-full items-center justify-between gap-4 py-1 text-left hover:text-amber-700 focus-visible:outline-2 focus-visible:outline-amber-600">
+                          <EditableText path={`refresh.capabilities[${index}].title`} value={item.title} />
+                          <span aria-hidden="true" className="text-xl font-normal text-amber-600">{open ? "−" : "+"}</span>
+                        </button>
+                      )}
+                    </h3>
+                    <div id={`capability-${index}`} hidden={!open} className="pt-3 text-base leading-7 text-slate-600">
+                      <EditableText path={`refresh.capabilities[${index}].body`} value={item.body} />
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
 

@@ -1,19 +1,10 @@
 "use client";
 
-import Link from "next/link";
-import {
-  BadgeCheck,
-  ClipboardList,
-  FileText,
-  Package,
-  Shirt,
-} from "lucide-react";
 import { EditableText } from "@/components/cms";
 
 const STEPS = [
   {
     num: "01",
-    Icon: FileText,
     titlePath: "howToWork.step1Title",
     title: "Tell Us What You Need",
     bodyPath: "howToWork.step1Body",
@@ -21,7 +12,6 @@ const STEPS = [
   },
   {
     num: "02",
-    Icon: ClipboardList,
     titlePath: "howToWork.step2Title",
     title: "Product Review",
     bodyPath: "howToWork.step2Body",
@@ -29,7 +19,6 @@ const STEPS = [
   },
   {
     num: "03",
-    Icon: Shirt,
     titlePath: "howToWork.step3Title",
     title: "Sampling",
     bodyPath: "howToWork.step3Body",
@@ -37,7 +26,6 @@ const STEPS = [
   },
   {
     num: "04",
-    Icon: Package,
     titlePath: "howToWork.step4Title",
     title: "Production",
     bodyPath: "howToWork.step4Body",
@@ -45,7 +33,6 @@ const STEPS = [
   },
   {
     num: "05",
-    Icon: BadgeCheck,
     titlePath: "howToWork.step5Title",
     title: "QC & Delivery",
     bodyPath: "howToWork.step5Body",
@@ -55,7 +42,7 @@ const STEPS = [
 
 export default function AboutHowToWork() {
   return (
-    <section className="bg-slate-50 py-20 lg:py-28">
+    <section className="bg-white py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-amber-600">
@@ -66,49 +53,13 @@ export default function AboutHowToWork() {
           </h2>
         </div>
 
-        <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
-          {STEPS.map((step) => (
-            <li key={step.num}>
-              <Link
-                href="/contact-us/"
-                className="group flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-amber-300 hover:shadow-lg sm:p-7"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-amber-50 transition group-hover:bg-amber-100">
-                    <step.Icon
-                      className="h-6 w-6 text-amber-500"
-                      strokeWidth={1.75}
-                      aria-hidden
-                    />
-                  </div>
-                  <span className="text-sm font-semibold tabular-nums text-slate-300 transition group-hover:text-amber-400">
-                    {step.num}
-                  </span>
-                </div>
-                <h3 className="mt-5 text-base font-bold text-slate-900 transition group-hover:text-amber-700 sm:text-lg">
-                  <EditableText path={step.titlePath} value={step.title} />
-                </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
-                  <EditableText path={step.bodyPath} value={step.body} />
-                </p>
-                <span className="mt-4 inline-flex items-center text-xs font-semibold text-amber-600 opacity-0 transition group-hover:opacity-100">
-                  Get started
-                  <svg
-                    className="ml-1 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    aria-hidden
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 5l7 7-7 7"
-                    />
-                  </svg>
-                </span>
-              </Link>
+        <ol className="mt-12 grid lg:grid-cols-5">
+          {STEPS.map((step, index) => (
+            <li key={step.num} className="relative pb-10 pl-12 last:pb-0 lg:px-4 lg:pb-0 lg:pt-16 lg:text-center">
+              {index < STEPS.length - 1 && <div aria-hidden="true" className="absolute bottom-0 left-[15px] top-4 w-px bg-amber-200 lg:bottom-auto lg:left-1/2 lg:top-[15px] lg:h-px lg:w-full" />}
+              <span aria-hidden="true" className="absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-full border border-amber-500 bg-white lg:left-1/2 lg:-translate-x-1/2"><span className="h-3 w-3 rounded-full bg-amber-500" /></span>
+              <h3 className="text-base font-bold text-slate-900 [&_input]:text-white"><EditableText path={step.titlePath} value={step.title} /></h3>
+              <p className="mt-3 text-sm leading-7 text-slate-600 [&_input]:text-white"><EditableText path={step.bodyPath} value={step.body} /></p>
             </li>
           ))}
         </ol>

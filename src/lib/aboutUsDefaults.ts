@@ -21,7 +21,33 @@ export const FAQ_DEFAULTS = {
   a7: "Yes. We work with a range of custom soft goods, including apparel, gloves, hats, bags, socks, bedding, home textiles, and other textile products.",
 } as const;
 
+export const ABOUT_REFRESH = {
+  headline: "Your Vision, Our Hands. Together We Make It.",
+  headlineLine1: "Your Vision, Our Hands.",
+  headlineLine2: "Together We Make It.",
+  missionTitle: "Our mission",
+  mission: "To make custom clothing production more accessible through hands-on manufacturing experience, practical solutions, and direct communication.",
+  storyTitle: "Our Story",
+  story: [
+    "SuhuCustom was founded by two sisters with a shared vision: to bring our family's garment-making experience to clothing brands around the world.",
+    "We grew up with a connection to the garment industry. Our grandfather began his journey as a tailor after moving to Guangzhou, and in 2007, he established his own garment manufacturing business. Our father also became part of this journey, gaining hands-on experience in garment production.",
+    "As the next generation, we saw an opportunity to take this manufacturing experience beyond the local market.",
+    "With 5 years of experience in marketing and international trade, we decided to combine our understanding of global business with our family's manufacturing background. In 2025, we founded SuhuCustom in Humen, Dongguan, China.",
+    "Today, we bring together our own production workshop, an experienced production team, and a network of material suppliers to support clothing brands with product development, sampling, and bulk production.",
+    "We are two sisters building on our family's experience, with a shared goal of helping more brands bring their clothing ideas to life.",
+  ],
+  companyTitle: "From Our Workshop to Global Brands",
+  companyIntro: "We combine in-house production, skilled sewing workers, and a network of manufacturing suppliers to support different custom clothing projects.",
+  capabilities: [
+    { title: "Our Own Workshop", body: "Our own production workshop and equipment give us direct involvement in garment manufacturing." },
+    { title: "Experienced Sewing Team", body: "Our production team brings 5 years of garment manufacturing experience, with sewing workers who have decades of hands-on experience across different clothing products." },
+    { title: "Supplier Network", body: "We work with multiple suppliers to source fabrics, trims, and other production materials for different project requirements." },
+    { title: "OEM & ODM Services", body: "From customer-provided designs and tech packs to product development and private label production, we work with brands to turn their ideas into finished garments." },
+  ],
+};
+
 export const ABOUT_US_DEFAULTS: Record<string, unknown> = {
+  refresh: ABOUT_REFRESH,
   hero: {
     eyebrow: "About SuhuCustom",
     title: "Built by Two Sisters Who Know Garment Manufacturing Inside Out",
