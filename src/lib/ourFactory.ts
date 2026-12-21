@@ -161,6 +161,38 @@ export const factories = [
         "label": "Finishing"
       }
     ]
+  },
+  {
+    "id": "hats-caps",
+    "title": "Hats & Caps Factory",
+    "description": "Our hat factory specializes in custom hats and caps, including baseball caps, bucket hats, trucker hats, and beanies. Production covers fabric cutting, panel stitching, brim shaping, embroidery, and finishing to meet different styles, materials, and branding requirements.",
+    "images": [
+      {
+        "src": "/our-factory/hats-caps-1.svg",
+        "alt": "Hats & Caps Factory — workshop photo placeholder",
+        "label": "Workshop"
+      },
+      {
+        "src": "/our-factory/hats-caps-2.svg",
+        "alt": "Hats & Caps Factory — panel stitching photo placeholder",
+        "label": "Panel stitching"
+      },
+      {
+        "src": "/our-factory/hats-caps-3.svg",
+        "alt": "Hats & Caps Factory — brim shaping photo placeholder",
+        "label": "Brim shaping"
+      },
+      {
+        "src": "/our-factory/hats-caps-4.svg",
+        "alt": "Hats & Caps Factory — embroidery photo placeholder",
+        "label": "Embroidery"
+      },
+      {
+        "src": "/our-factory/hats-caps-5.svg",
+        "alt": "Hats & Caps Factory — finishing photo placeholder",
+        "label": "Finishing"
+      }
+    ]
   }
 ] as const;
 
