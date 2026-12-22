@@ -25,7 +25,7 @@ function getPublishedSitemapPaths(): string[] {
     });
   } catch (err) {
     console.error("sitemap: failed to list static paths", err);
-    return ["/", "/services", "/about-us", "/contact-us", "/blog"];
+    return ["/", "/services", "/about-us", "/contact-us", "/blog", "/llm-instructions"];
   }
 }
 

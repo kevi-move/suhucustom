@@ -1,10 +1,12 @@
 import { OUR_FACTORY_DEFAULTS } from "@/lib/ourFactory";
 import { ABOUT_US_DEFAULTS, FAQ_DEFAULTS } from "@/lib/aboutUsDefaults";
 import { deepMerge } from "@/lib/deepMerge";
+import { CONTACT_PAGE_DEFAULTS } from "@/lib/contactPageDefaults";
+import { LLM_INSTRUCTIONS_DEFAULTS } from "@/lib/llmInstructionsDefaults";
 
-export type EditablePageSlug = "/" | "/services" | "/about-us" | "/our-factory" | "/contact-us" | "/blog";
+export type EditablePageSlug = "/" | "/services" | "/about-us" | "/our-factory" | "/contact-us" | "/blog" | "/llm-instructions";
 
-export const CMS_PAGE_SLUGS: EditablePageSlug[] = ["/", "/services", "/about-us", "/our-factory", "/contact-us", "/blog"];
+export const CMS_PAGE_SLUGS: EditablePageSlug[] = ["/", "/services", "/about-us", "/our-factory", "/contact-us", "/blog", "/llm-instructions"];
 
 /** English defaults for CMS-backed page copy (used for display + DeepL bootstrap). */
 export const PAGE_CONTENT_DEFAULTS: Record<EditablePageSlug, Record<string, unknown>> = {
@@ -228,14 +230,8 @@ export const PAGE_CONTENT_DEFAULTS: Record<EditablePageSlug, Record<string, unkn
     },
   },
   "/about-us": ABOUT_US_DEFAULTS,
-  "/contact-us": {
-    hero: {
-      eyebrow: "Contact Us",
-      title: "Let's talk about your next collection",
-      subtitle:
-        "Share your product ideas, quantities, and timeline. Our team will respond with a clear manufacturing plan.",
-    },
-  },
+  "/contact-us": CONTACT_PAGE_DEFAULTS,
+  "/llm-instructions": LLM_INSTRUCTIONS_DEFAULTS,
   "/blog": {
     hero: {
       eyebrow: "SuhuCustom Blog",

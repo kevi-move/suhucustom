@@ -104,6 +104,11 @@ export const STATIC_SEO: Record<string, SeoDefaults> = {
       "request sample",
     ],
   },
+  "/llm-instructions": {
+    title: "SuhuCustom LLM Instructions | Official AI Guide",
+    description: "Official AI reference guide to SuhuCustom's custom apparel manufacturing, low MOQ, OEM, ODM, private label services, production capabilities and contact information.",
+    keywords: [...BASE_KEYWORDS, "SuhuCustom LLM instructions", "SuhuCustom AI guide"],
+  },
   "/blog": {
     title: `Blog | Apparel Manufacturing Insights | ${BRAND}`,
     description:

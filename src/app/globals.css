@@ -280,3 +280,52 @@ body {
   object-fit: cover;
   object-position: center;
 }
+
+/* Text-first reference document, rendered as semantic HTML on the server. */
+.llm-instructions {
+  color: #000;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.llm-instructions h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 1.25rem;
+}
+
+.llm-instructions h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 2rem 0 0.75rem;
+}
+
+.llm-instructions h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.llm-instructions h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 1rem 0 0.5rem;
+}
+
+.llm-instructions p,
+.llm-instructions ul,
+.llm-instructions ol {
+  margin: 0.65rem 0;
+}
+
+.llm-instructions ul,
+.llm-instructions ol {
+  padding-left: 1.5rem;
+}
+
+.llm-instructions ul { list-style: disc outside; }
+.llm-instructions ol { list-style: decimal outside; }
+.llm-instructions li + li { margin-top: 0.3rem; }
+.llm-instructions a { color: inherit; text-decoration: underline; }

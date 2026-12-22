@@ -8,6 +8,9 @@ import {
   type EditablePageSlug,
 } from "@/lib/pageContentDefaults";
 import { getFrontendHomeUrl, getFrontendPageUrl } from "@/lib/frontendPreview";
+import { CONTACT_PAGE_DEFAULTS } from "@/lib/contactPageDefaults";
+import { LLM_INSTRUCTIONS_DEFAULTS } from "@/lib/llmInstructionsDefaults";
+import { readCmsPath } from "@/lib/cmsPaths";
 import { Save, RefreshCw, ExternalLink } from "lucide-react";
 
 interface PageContentForm {
@@ -24,6 +27,7 @@ const PAGE_LABELS: Record<EditablePageSlug, string> = {
   "/our-factory": "工厂网络 (Our Factory)",
   "/about-us": "\u5173\u4e8e\u6211\u4eec (About Us)",
   "/contact-us": "Contact Us",
+  "/llm-instructions": "LLM Instructions",
   "/blog": "Blog \u805a\u5408\u9875",
 };
 
@@ -635,28 +639,56 @@ export default function AdminContentPage() {
   };
 
   const renderContactForm = (form: PageContentForm, index: number) => {
-    const hero = (form.content.hero || {}) as Record<string, string>;
+    const groups = [
+      { key: "hero", title: "首屏文案", fields: {
+        eyebrow: "眉标题", title: "主标题", subtitle: "副标题",
+      }},
+      { key: "inquiry", title: "询盘介绍", fields: {
+        title: "标题", description: "说明文案",
+      }},
+      { key: "trust", title: "Why brands choose us", fields: {
+        title: "标题", moq: "MOQ 最低起订量", sampling: "打样时间",
+        response: "回复时间", certification: "工厂认证",
+      }},
+      { key: "directContact", title: "Direct contact", fields: {
+        title: "标题", companyName: "公司名称", address: "公司地址",
+        email: "邮箱地址", whatsappText: "WhatsApp 显示文案", whatsappHref: "WhatsApp 链接",
+      }},
+      { key: "requirements", title: "What to include", fields: {
+        title: "标题", description: "说明文案",
+      }},
+      { key: "form", title: "询盘表单", fields: {
+        nameLabel: "姓名标签", emailLabel: "邮箱标签", companyLabel: "公司标签",
+        phoneLabel: "电话标签", phonePlaceholder: "电话输入提示",
+        categoryLabel: "产品分类标签", categoryPlaceholder: "产品分类输入提示",
+        quantityLabel: "数量标签", quantityPlaceholder: "数量输入提示",
+        messageLabel: "留言标签", messagePlaceholder: "留言输入提示",
+        submitText: "提交按钮", sendingText: "提交中提示", successTitle: "成功标题",
+        successMessage: "成功提示", errorMessage: "失败提示",
+      }},
+    ];
+
     return (
       <>
-        <Field
-          label="Eyebrow"
-          value={hero.eyebrow || ""}
-          onChange={(v) => updateContentField(index, "hero.eyebrow", v)}
-          style={inputStyle}
-        />
-        <Field
-          label={"\u6807\u9898"}
-          value={hero.title || ""}
-          onChange={(v) => updateContentField(index, "hero.title", v)}
-          style={inputStyle}
-        />
-        <Field
-          label={"\u526f\u6807\u9898"}
-          value={hero.subtitle || ""}
-          onChange={(v) => updateContentField(index, "hero.subtitle", v)}
-          style={inputStyle}
-          textarea
-        />
+        {groups.map(({ key, title, fields }) => (
+          <section key={key} style={{ marginTop: 20 }}>
+            <h3 style={{ color: "#ddd", fontSize: 15, marginBottom: 12 }}>{title}</h3>
+            {Object.entries(fields).map(([field, label]) => {
+              const path = `${key}.${field}`;
+              const fallback = readCmsPath(CONTACT_PAGE_DEFAULTS, path, "");
+              return (
+                <Field
+                  key={path}
+                  label={label}
+                  value={readCmsPath(form.content, path, fallback)}
+                  onChange={(value) => updateContentField(index, path, value)}
+                  style={inputStyle}
+                  textarea={["subtitle", "description", "successMessage", "errorMessage"].includes(field)}
+                />
+              );
+            })}
+          </section>
+        ))}
       </>
     );
   };
@@ -665,6 +697,22 @@ export default function AdminContentPage() {
     if (form.pageSlug === "/") return renderHomeForm(form, index);
     if (form.pageSlug === "/services") return renderServicesForm(form, index);
     if (form.pageSlug === "/contact-us") return renderContactForm(form, index);
+    if (form.pageSlug === "/llm-instructions") {
+      return (
+        <>
+          <p style={{ color: "#aaa", marginBottom: 12 }}>
+            编辑完整 HTML 正文，使用 H1、H2、H3、段落和列表。保存后网站会在服务器上生成页面。
+          </p>
+          <Field
+            label="LLM Instructions HTML"
+            value={readCmsPath(form.content, "html", LLM_INSTRUCTIONS_DEFAULTS.html)}
+            onChange={(value) => updateContentField(index, "html", value)}
+            style={{ ...inputStyle, height: "600px", fontFamily: "monospace" }}
+            textarea
+          />
+        </>
+      );
+    }
     return renderAboutUsForm(form, index);
   };
 

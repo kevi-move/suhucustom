@@ -111,6 +111,14 @@ export default function Footer() {
                     {t("footer.link.contact", "Contact Us")}
                   </Link>
                 </li>
+                <li>
+                  <Link
+                    href={localizePath("/llm-instructions")}
+                    className="text-sm text-slate-400 transition hover:text-white"
+                  >
+                    LLM Instructions
+                  </Link>
+                </li>
               </ul>
             </div>
 

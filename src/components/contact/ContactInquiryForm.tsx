@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { clsx } from "clsx";
+import { CONTACT_FORM_DEFAULTS } from "@/lib/contactPageDefaults";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
@@ -11,6 +12,7 @@ export interface ContactInquiryFormProps {
   compact?: boolean;
   onSuccess?: () => void;
   className?: string;
+  copy?: typeof CONTACT_FORM_DEFAULTS;
 }
 
 export function ContactInquiryForm({
@@ -19,6 +21,7 @@ export function ContactInquiryForm({
   compact = false,
   onSuccess,
   className,
+  copy = CONTACT_FORM_DEFAULTS,
 }: ContactInquiryFormProps) {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
@@ -60,7 +63,7 @@ export function ContactInquiryForm({
       const data = (await response.json().catch(() => ({}))) as { error?: string };
 
       if (!response.ok) {
-        throw new Error(data.error || "Failed to send. Please try again.");
+        throw new Error(data.error || copy.errorMessage);
       }
 
       form.reset();
@@ -68,7 +71,7 @@ export function ContactInquiryForm({
     } catch (error) {
       setStatus("error");
       setErrorMessage(
-        error instanceof Error ? error.message : "Failed to send. Please try again."
+        error instanceof Error ? error.message : copy.errorMessage
       );
     }
   }
@@ -90,9 +93,9 @@ export function ContactInquiryForm({
         <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
           ✓
         </div>
-        <h3 className="text-lg font-semibold text-emerald-900">Message sent!</h3>
+        <h3 className="text-lg font-semibold text-emerald-900">{copy.successTitle}</h3>
         <p className="mt-2 text-sm text-emerald-800">
-          We received your inquiry and will reply within 24 hours.
+          {copy.successMessage}
         </p>
       </div>
     );
@@ -119,7 +122,7 @@ export function ContactInquiryForm({
       )}
 
       <div className={clsx("grid gap-5", compact ? "sm:grid-cols-2" : "sm:grid-cols-2")}>
-        <Field label="Name *" htmlFor="fullName">
+        <Field label={copy.nameLabel} htmlFor="fullName">
           <input
             id="fullName"
             name="fullName"
@@ -129,7 +132,7 @@ export function ContactInquiryForm({
             className={inputClass}
           />
         </Field>
-        <Field label="Email *" htmlFor="email">
+        <Field label={copy.emailLabel} htmlFor="email">
           <input
             id="email"
             name="email"
@@ -142,19 +145,19 @@ export function ContactInquiryForm({
       </div>
 
       {compact ? (
-        <Field label="Phone / WhatsApp" htmlFor="phone">
+        <Field label={copy.phoneLabel} htmlFor="phone">
           <input
             id="phone"
             name="phone"
             type="tel"
-            placeholder="Include country code, e.g. +1 555 123 4567"
+            placeholder={copy.phonePlaceholder}
             disabled={status === "submitting"}
             className={inputClass}
           />
         </Field>
       ) : (
         <div className="grid gap-5 sm:grid-cols-2">
-          <Field label="Company" htmlFor="company">
+          <Field label={copy.companyLabel} htmlFor="company">
             <input
               id="company"
               name="company"
@@ -162,12 +165,12 @@ export function ContactInquiryForm({
               className={inputClass}
             />
           </Field>
-          <Field label="Phone / WhatsApp" htmlFor="phone">
+          <Field label={copy.phoneLabel} htmlFor="phone">
             <input
               id="phone"
               name="phone"
               type="tel"
-              placeholder="Include country code, e.g. +1 555 123 4567"
+              placeholder={copy.phonePlaceholder}
               disabled={status === "submitting"}
               className={inputClass}
             />
@@ -176,22 +179,22 @@ export function ContactInquiryForm({
       )}
 
       <div className={clsx("grid gap-5", !compact && "sm:grid-cols-2")}>
-        <Field label="Product Category" htmlFor="productCategory">
+        <Field label={copy.categoryLabel} htmlFor="productCategory">
           <input
             id="productCategory"
             name="productCategory"
             defaultValue={productCategory}
-            placeholder="e.g. Hoodies, T-shirts"
+            placeholder={copy.categoryPlaceholder}
             disabled={status === "submitting"}
             className={inputClass}
           />
         </Field>
         {!compact && (
-          <Field label="Estimated Quantity" htmlFor="estimatedQty">
+          <Field label={copy.quantityLabel} htmlFor="estimatedQty">
             <input
               id="estimatedQty"
               name="estimatedQty"
-              placeholder="e.g. 500 pcs"
+              placeholder={copy.quantityPlaceholder}
               disabled={status === "submitting"}
               className={inputClass}
             />
@@ -199,7 +202,7 @@ export function ContactInquiryForm({
         )}
       </div>
 
-      <Field label="Message *" htmlFor="message">
+      <Field label={copy.messageLabel} htmlFor="message">
         <textarea
           id="message"
           name="message"
@@ -207,7 +210,7 @@ export function ContactInquiryForm({
           required
           minLength={10}
           disabled={status === "submitting"}
-          placeholder="Tell us about your project, MOQ, and timeline."
+          placeholder={copy.messagePlaceholder}
           className={clsx(inputClass, "resize-y")}
         />
       </Field>
@@ -217,7 +220,7 @@ export function ContactInquiryForm({
         disabled={status === "submitting"}
         className="inline-flex w-full items-center justify-center rounded-full bg-amber-500 px-8 py-3.5 text-sm font-semibold text-slate-900 shadow-lg shadow-amber-500/25 transition hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
-        {status === "submitting" ? "Sending..." : "Send Inquiry"}
+        {status === "submitting" ? copy.sendingText : copy.submitText}
       </button>
     </form>
   );

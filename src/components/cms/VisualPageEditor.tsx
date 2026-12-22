@@ -217,6 +217,48 @@ function activateCustomizationTab(section: HTMLElement, optionId: string) {
   });
 }
 
+function repairTshirtSnapshot(root: HTMLElement) {
+  const oldLink = Array.from(root.querySelectorAll<HTMLAnchorElement>("a[href]")).find(
+    (link) => link.textContent?.trim().toLowerCase() === "see all services" &&
+      new URL(link.href).pathname.replace(/\/$/, "") === "/quality"
+  );
+  if (oldLink) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = oldLink.className;
+    button.textContent = "Get a quote";
+    button.dataset.veditQuote = "true";
+    button.dataset.veditQuoteTitle = "Get a Quote";
+    button.dataset.veditQuoteCategory = "T-shirts";
+    oldLink.replaceWith(button);
+  }
+
+  const faqHeading = Array.from(root.querySelectorAll("h2")).find(
+    (heading) => heading.textContent?.trim() === "Frequently Asked Questions About Custom T-Shirts"
+  );
+  const section = faqHeading?.closest("section");
+  if (!section) return;
+  const buttons = Array.from(section.querySelectorAll<HTMLButtonElement>("button[aria-expanded]"));
+
+  const setExpanded = (button: HTMLButtonElement, expanded: boolean) => {
+    button.setAttribute("aria-expanded", String(expanded));
+    button.querySelector("svg")?.classList.toggle("rotate-180", expanded);
+    const answer = button.nextElementSibling;
+    answer?.classList.toggle("grid-rows-[1fr]", expanded);
+    answer?.classList.toggle("grid-rows-[0fr]", !expanded);
+  };
+
+  buttons.forEach((button) => {
+    if (button.dataset.veditBound === "1") return;
+    button.dataset.veditBound = "1";
+    setExpanded(button, false);
+    button.addEventListener("click", () => {
+      const expanded = button.getAttribute("aria-expanded") !== "true";
+      buttons.forEach((item) => setExpanded(item, item === button && expanded));
+    });
+  });
+}
+
 function hydrateSavedPageInteractions(
   root: HTMLElement,
   openModal: (input?: {
@@ -336,9 +378,10 @@ export function VisualPageEditor({
 
   const hydrateRoot = useCallback(
     (root: HTMLElement) => {
+      if (pageSlug.replace(/\/$/, "") === "/services/t-shirts") repairTshirtSnapshot(root);
       hydrateSavedPageInteractions(root, openModal, pathname || "/");
     },
-    [openModal, pathname]
+    [openModal, pathname, pageSlug]
   );
 
   const setEditableDomState = useCallback((enabled: boolean) => {
@@ -420,6 +463,10 @@ export function VisualPageEditor({
     hydrateRoot,
     setEditableDomState,
   ]);
+
+  useLayoutEffect(() => {
+    if (useHtmlSource && rootRef.current) hydrateRoot(rootRef.current);
+  });
 
   useEffect(() => {
     if (editable) return;

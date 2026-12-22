@@ -2,7 +2,7 @@
 import { resolveImageSrc } from "@/lib/imageFallback";
 
 import { useRef } from "react";
-import Link from "next/link";
+import { QuoteButton } from "@/components/contact/QuoteButton";
 
 const features = [
   {
@@ -67,12 +67,13 @@ export default function TshirtFeatures() {
           </div>
 
           <div className="flex items-center gap-3">
-            <Link
-              href="/quality/"
+            <QuoteButton
+              title="Get a Quote"
+              productCategory="T-shirts"
               className="rounded-full bg-slate-900 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800"
             >
-              See all services
-            </Link>
+              Get a quote
+            </QuoteButton>
 
             {/* Arrow buttons */}
             <button
