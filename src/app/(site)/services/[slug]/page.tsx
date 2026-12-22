@@ -7,6 +7,8 @@ import type { ReactNode } from "react";
 import { serviceGroups } from "@/lib/navigation";
 import { getPageContent } from "@/lib/pageContent";
 import { getCmsModeEnabled } from "@/lib/cmsMode";
+import { normalizeTshirtSnapshot } from "@/lib/normalizeTshirtSnapshot";
+import { SERVICE_VISUAL_MODE } from "@/lib/serviceVisualMode";
 import { resolvePageMetadata } from "@/lib/resolvePageMetadata";
 import ServicePageClient from "@/components/services/ServicePageClient";
 import ServiceFallbackActions from "@/components/services/ServiceFallbackActions";
@@ -132,8 +134,13 @@ async function withServiceCms(slug: string, children: ReactNode) {
     getCmsModeEnabled(),
   ]);
 
+  const initialContent =
+    slug === "t-shirts" && content.mode === SERVICE_VISUAL_MODE && typeof content.autoHtml === "string"
+      ? { ...content, autoHtml: normalizeTshirtSnapshot(content.autoHtml) }
+      : content;
+
   return (
-    <ServicePageClient pageSlug={pageSlug} initialContent={content} modeEnabled={modeEnabled}>
+    <ServicePageClient pageSlug={pageSlug} initialContent={initialContent} modeEnabled={modeEnabled}>
       {children}
     </ServicePageClient>
   );
