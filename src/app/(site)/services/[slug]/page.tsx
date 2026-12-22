@@ -100,6 +100,10 @@ import CushionCoverProcess from "@/components/services/cushion-covers/CushionCov
 import CushionCoverCaseStudy from "@/components/services/cushion-covers/CushionCoverCaseStudy";
 import CushionCoverCTA from "@/components/services/cushion-covers/CushionCoverCTA";
 
+import HatHero from "@/components/services/hats-headwear/HatHero";
+import HatContent from "@/components/services/hats-headwear/HatContent";
+import HatFAQ from "@/components/services/hats-headwear/HatFAQ";
+
 type Props = { params: Promise<{ slug: string }> };
 
 function findService(slug: string) {
@@ -140,6 +144,10 @@ export default async function ServicePage({ params }: Props) {
   const found = findService(slug);
   if (!found) notFound();
   const { item, group } = found;
+
+  if (slug === "hats-headwear") {
+    return withServiceCms(slug, <div className="bg-white"><HatHero /><HatContent /><HatFAQ /></div>);
+  }
 
   if (slug === "t-shirts") {
     return withServiceCms(slug, (

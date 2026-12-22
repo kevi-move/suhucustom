@@ -1,4 +1,4 @@
-import { resolveImageSrc } from "@/lib/imageFallback";
+import HatImage from "./HatImage";
 import { QuoteButton } from "@/components/contact/QuoteButton";
 import Link from "next/link";
 import { SITE_WHATSAPP_URL } from "@/lib/siteContact";
@@ -8,8 +8,8 @@ export default function HatHero() {
   return (
     <div className="relative overflow-hidden bg-slate-900">
       <div className="absolute inset-0">
-        <img
-          src={resolveImageSrc("YOUR_HAT_HERO_IMAGE_URL")}
+        <HatImage
+          src="/services/hats/hat-hero.jpg"
           alt="Custom hats and headwear manufacturing"
           className="h-full w-full object-cover opacity-70"
         />
@@ -22,13 +22,11 @@ export default function HatHero() {
             OEM / ODM Custom Manufacturing
           </p>
           <h1 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Custom <span className="text-amber-400">Hats &amp; Headwear</span>{" "}
+            Custom <span className="text-amber-400">Hat</span>{" "}
             Manufacturing
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
-            From snapbacks to bucket hats, beanies to trucker caps — full-service
-            custom headwear manufacturing with embroidery, printing, and global
-            delivery for brands of every scale.
+            Looking for a custom hat manufacturer? SuhuCustom helps brands develop custom hats and caps, from material selection and sampling to bulk production. Share your requirements for a quote.
           </p>
 
           <div className="mt-10 flex flex-wrap justify-center gap-4">

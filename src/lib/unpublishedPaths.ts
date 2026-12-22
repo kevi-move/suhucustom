@@ -2,7 +2,6 @@
 export const UNPUBLISHED_PATHS = new Set([
   "/services/underwear-bras",
   "/services/swimwear",
-  "/services/hats-headwear",
   "/services/uniforms",
   "/services/baby-kids-clothing",
   "/customization/printing",

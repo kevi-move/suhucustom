@@ -49,3 +49,6 @@ suhucustom-文案导出/
 
 # Large generated images — upload via CMS/Supabase, not git
 public/generated/
+
+# Local hat photography — upload through CMS
+public/services/hats/
