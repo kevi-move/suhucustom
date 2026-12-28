@@ -1,9 +1,5 @@
 /** Draft paths: not linked, not in the sitemap, and not served publicly. */
 export const UNPUBLISHED_PATHS = new Set([
-  "/services/underwear-bras",
-  "/services/swimwear",
-  "/services/uniforms",
-  "/services/baby-kids-clothing",
   "/customization/printing",
   "/customization/embroidery",
   "/customization/private-label",
