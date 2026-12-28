@@ -37,7 +37,7 @@ export function EditableImage({
   };
 
   const shown = isEditMode ? editSrc : display;
-  const renderSrc = isEditMode ? shown : optimizedImageSrc(shown, priority ? 1600 : 1080);
+  const renderSrc = isEditMode ? shown : optimizedImageSrc(shown, priority ? 1920 : 1080);
 
   return (
     <div
