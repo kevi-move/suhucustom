@@ -8,6 +8,7 @@ import { serviceGroups } from "@/lib/navigation";
 import { getPageContent } from "@/lib/pageContent";
 import { getCmsModeEnabled } from "@/lib/cmsMode";
 import { normalizeJeansSnapshot } from "@/lib/normalizeJeansSnapshot";
+import { normalizeMoqCopy } from "@/lib/normalizeMoqCopy";
 import { normalizeTshirtSnapshot } from "@/lib/normalizeTshirtSnapshot";
 import { SERVICE_VISUAL_MODE } from "@/lib/serviceVisualMode";
 import { resolvePageMetadata } from "@/lib/resolvePageMetadata";
@@ -137,11 +138,18 @@ async function withServiceCms(slug: string, children: ReactNode) {
   ]);
 
   const initialContent =
-    slug === "t-shirts" && content.mode === SERVICE_VISUAL_MODE && typeof content.autoHtml === "string"
-      ? { ...content, autoHtml: normalizeTshirtSnapshot(content.autoHtml) }
-      : slug === "jeans-denim" && content.mode === SERVICE_VISUAL_MODE && typeof content.autoHtml === "string"
-        ? { ...content, autoHtml: normalizeJeansSnapshot(content.autoHtml) }
-        : content;
+    content.mode === SERVICE_VISUAL_MODE && typeof content.autoHtml === "string"
+      ? {
+          ...content,
+          autoHtml: normalizeMoqCopy(
+            slug === "t-shirts"
+              ? normalizeTshirtSnapshot(content.autoHtml)
+              : slug === "jeans-denim"
+                ? normalizeJeansSnapshot(content.autoHtml)
+                : content.autoHtml,
+          ),
+        }
+      : content;
 
   return (
     <ServicePageClient pageSlug={pageSlug} initialContent={initialContent} modeEnabled={modeEnabled}>
