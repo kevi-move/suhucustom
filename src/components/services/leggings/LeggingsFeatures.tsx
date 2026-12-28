@@ -26,7 +26,7 @@ const features = [
   {
     title: "Strict Quality Control",
     description:
-      "5-step inspection: fabric (stretch/shape retention test) → cutting → sewing → decoration → final packaging to ensure zero defects and consistent fit.",
+      "We check materials, measurements, stitching, decoration, and packaging against the approved sample and agreed product specifications.",
     image: "/generated/services/leggings/custom-leggings-quality-control-stretch-fit-inspection.png",
   },
   {

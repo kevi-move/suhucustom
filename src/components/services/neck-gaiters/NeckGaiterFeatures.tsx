@@ -8,19 +8,19 @@ const features = [
   {
     title: "UV-Protective Fabrics",
     description:
-      "UPF 50+ rated polyester microfiber blocks 98% of UV rays, ideal for outdoor and sports use.",
+      "UV-protection requirements can be reviewed during fabric selection. Any claimed rating must match the selected fabric and applicable test report.",
     image: "YOUR_NG_UV_IMAGE_URL",
   },
   {
-    title: "Seamless Construction",
+    title: "Construction Options",
     description:
-      "Tubular knitting technology creates a smooth, seamless tube with no uncomfortable seams against the skin.",
+      "Tubular-knit and cut-and-sewn construction can be discussed during development. The approved sample confirms the seam layout and finish.",
     image: "YOUR_NG_SEAMLESS_IMAGE_URL",
   },
   {
     title: "Full Sublimation Printing",
     description:
-      "360° edge-to-edge sublimation delivers vibrant, photographic-quality prints that never fade or crack.",
+      "Edge-to-edge sublimation supports detailed, full-color artwork. Print durability and care requirements are reviewed for the selected fabric.",
     image: "YOUR_NG_PRINT_IMAGE_URL",
   },
   {

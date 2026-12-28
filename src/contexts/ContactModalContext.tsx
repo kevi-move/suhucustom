@@ -81,7 +81,7 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
               {options.title || "Contact Suhu Custom"}
             </h2>
             <p className="mt-2 text-sm text-slate-600">
-              Share your project details — we typically reply within 24 hours.
+              Share your project details and target delivery date — our team will review your requirements promptly.
             </p>
             <div className="mt-6">
               <ContactInquiryForm

@@ -26,7 +26,7 @@ const features = [
   {
     title: "Strict Quality Control",
     description:
-      "5-step QC: fabric → cutting → sewing → elastic testing → final fit check to ensure zero defects.",
+      "We check materials, measurements, stitching, decoration, and packaging against the approved sample and agreed product specifications.",
     image: "YOUR_UNDERWEAR_QC_IMAGE_URL",
   },
   {

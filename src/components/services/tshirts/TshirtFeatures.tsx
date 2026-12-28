@@ -26,7 +26,7 @@ const features = [
   {
     title: "Strict Quality Control",
     description:
-      "5-step inspection: fabric → cutting → sewing → printing → final packaging to ensure zero defects.",
+      "We check materials, measurements, stitching, decoration, and packaging against the approved sample and agreed product specifications.",
     image: "/generated/services/t-shirts/custom-t-shirt-quality-inspection-qc-measurement.png",
   },
   {

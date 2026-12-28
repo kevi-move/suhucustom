@@ -1,12 +1,8 @@
+import { MANUFACTURING_STATS } from "@/lib/manufacturingCopy";
 import { resolveImageSrc } from "@/lib/imageFallback";
 import Link from "next/link";
 
-const stats = [
-  { value: "40,000+", label: "Pieces Produced / Month" },
-  { value: "10+", label: "Performance Fabric Options" },
-  { value: "120+", label: "Skilled Workers" },
-  { value: "4,500+ ㎡", label: "Factory Area" },
-];
+const stats = MANUFACTURING_STATS;
 
 export default function SwimwearOverview() {
   return (
@@ -62,8 +58,8 @@ export default function SwimwearOverview() {
             </div>
 
             <div className="absolute -right-3 top-8 rounded-2xl bg-white px-5 py-3 shadow-lg ring-1 ring-slate-100 sm:-right-6">
-              <p className="text-xl font-extrabold text-slate-900">UPF 50+</p>
-              <p className="text-xs text-slate-500">UV Protection Certified</p>
+              <p className="text-xl font-extrabold text-slate-900">Project Review</p>
+              <p className="text-xs text-slate-500">Materials & Testing Requirements</p>
             </div>
 
             <div className="absolute -left-3 bottom-12 rounded-2xl bg-white px-5 py-3 shadow-lg ring-1 ring-slate-100 sm:-left-6">

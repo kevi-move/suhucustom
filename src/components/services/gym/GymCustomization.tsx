@@ -54,7 +54,7 @@ const options: ServiceCustomizationOption[] = [
       "Sizes XS-4XL",
       "Plus size options available",
     ],
-    note: "Color lab dipping included",
+    note: "Color lab dips quoted for your project",
     cta: "View Color Options",
   },
   {
@@ -63,7 +63,7 @@ const options: ServiceCustomizationOption[] = [
     image: "/generated/services/gym-sportswear/custom-gym-sportswear-packaging-options-polybag-hangtag-mailer.png",
     highlights: [
       "Polybag with custom hang tags",
-      "Size/performance labels included",
+      "Size and performance labels specified in your quote",
       "Branded poly mailers",
       "Retail-ready gym wear packaging",
     ],

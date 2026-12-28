@@ -287,10 +287,10 @@ export default function Header() {
 
         <div className="relative z-10 ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
           <QuoteButton
-            title={t("nav.requestQuote", "Get an Instant Quote")}
+            title={t("nav.requestQuote", "Request a Custom Quote")}
             className="hidden whitespace-nowrap rounded-full bg-amber-500 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-amber-600 lg:inline-flex"
           >
-            {t("nav.requestQuote", "Get an Instant Quote")}
+            {t("nav.requestQuote", "Request a Custom Quote")}
           </QuoteButton>
           <HeaderSearch />
           <button
@@ -387,10 +387,10 @@ export default function Header() {
               {t("nav.contact", "Contact Us")}
             </Link>
             <QuoteButton
-              title={t("nav.requestQuote", "Get an Instant Quote")}
+              title={t("nav.requestQuote", "Request a Custom Quote")}
               className="mt-3 inline-flex w-full items-center justify-center rounded-full bg-amber-500 px-4 py-2.5 text-sm font-medium text-white"
             >
-              {t("nav.requestQuote", "Get an Instant Quote")}
+              {t("nav.requestQuote", "Request a Custom Quote")}
             </QuoteButton>
           </div>
         </div>

@@ -40,10 +40,10 @@ export default function Footer() {
             </p>
             <p className="mt-3 text-sm text-slate-500">{SITE_COMPANY_ADDRESS}</p>
             <QuoteButton
-              title="Get an Instant Quote"
+              title="Request a Custom Quote"
               className="mt-6 inline-flex items-center rounded-full bg-amber-500 px-6 py-2.5 text-sm font-semibold text-slate-900 shadow-lg shadow-amber-500/20 transition hover:bg-amber-400"
             >
-              {t("nav.requestQuote", "Get an Instant Quote")}
+              {t("nav.requestQuote", "Request a Custom Quote")}
             </QuoteButton>
           </div>
 

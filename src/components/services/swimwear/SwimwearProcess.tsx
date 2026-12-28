@@ -4,7 +4,7 @@ const steps = [
     step: "01",
     title: "Design & Sampling",
     description:
-      "We develop your design, create digital prints, and produce a pre-production sample for fit and color approval (3–5 days).",
+      "We develop your design, create digital prints, and produce a pre-production sample for fit and color approval.",
     image: "/generated/services/swimwear/custom-swimwear-design-sampling-patterns-fabric-swatches.png",
   },
   {

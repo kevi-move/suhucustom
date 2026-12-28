@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 import { serviceGroups } from "@/lib/navigation";
 import { getPageContent } from "@/lib/pageContent";
 import { getCmsModeEnabled } from "@/lib/cmsMode";
+import { normalizeJeansSnapshot } from "@/lib/normalizeJeansSnapshot";
 import { normalizeTshirtSnapshot } from "@/lib/normalizeTshirtSnapshot";
 import { SERVICE_VISUAL_MODE } from "@/lib/serviceVisualMode";
 import { resolvePageMetadata } from "@/lib/resolvePageMetadata";
@@ -30,6 +31,7 @@ import HoodieProcess from "@/components/services/hoodies/HoodieProcess";
 import HoodieCaseStudy from "@/components/services/hoodies/HoodieCaseStudy";
 import HoodieCTA from "@/components/services/hoodies/HoodieCTA";
 
+import { JeansStyles, JeansFitToFinish, JeansFAQ } from "@/components/services/jeans/JeansSections";
 import JeansHero from "@/components/services/jeans/JeansHero";
 import JeansOverview from "@/components/services/jeans/JeansOverview";
 import JeansFeatures from "@/components/services/jeans/JeansFeatures";
@@ -137,7 +139,9 @@ async function withServiceCms(slug: string, children: ReactNode) {
   const initialContent =
     slug === "t-shirts" && content.mode === SERVICE_VISUAL_MODE && typeof content.autoHtml === "string"
       ? { ...content, autoHtml: normalizeTshirtSnapshot(content.autoHtml) }
-      : content;
+      : slug === "jeans-denim" && content.mode === SERVICE_VISUAL_MODE && typeof content.autoHtml === "string"
+        ? { ...content, autoHtml: normalizeJeansSnapshot(content.autoHtml) }
+        : content;
 
   return (
     <ServicePageClient pageSlug={pageSlug} initialContent={initialContent} modeEnabled={modeEnabled}>
@@ -193,11 +197,14 @@ export default async function ServicePage({ params }: Props) {
     return withServiceCms(slug, (
       <div className="bg-white">
         <JeansHero />
+        <JeansStyles />
         <JeansOverview />
+        <JeansFitToFinish />
         <JeansFeatures />
         <JeansCustomization />
         <JeansProcess />
         <JeansCaseStudy />
+        <JeansFAQ />
         <JeansCTA />
       </div>
     ));

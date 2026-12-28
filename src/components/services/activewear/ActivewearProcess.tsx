@@ -4,7 +4,7 @@ const steps = [
     step: "01",
     title: "Design & Sampling",
     description:
-      "We refine your artwork/tech pack and produce a pre-production sample for approval (3–5 days), including performance fabric testing.",
+      "We refine your artwork/tech pack and produce a pre-production sample for approval, including performance fabric testing.",
     image: "/generated/services/activewear-athleisure/custom-activewear-design-sampling-tech-pack-fabric-swatches.png",
   },
   {

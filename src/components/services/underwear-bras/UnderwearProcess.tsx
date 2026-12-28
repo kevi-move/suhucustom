@@ -4,7 +4,7 @@ const steps = [
     step: "01",
     title: "Design & Prototyping",
     description:
-      "We refine your design, create patterns, and produce fit samples for your review and approval (3–5 days).",
+      "We refine your design, create patterns, and produce fit samples for your review and approval.",
     image: "YOUR_UNDERWEAR_PROCESS_DESIGN_IMAGE_URL",
   },
   {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { EditableImage, EditableText } from "@/components/cms";
 import { ABOUT_US_PLACEHOLDER, ABOUT_REFRESH } from "@/lib/aboutUsDefaults";
 import { useCMS } from "@/contexts/CMSContext";
@@ -8,37 +8,37 @@ import { resolveImageSrc } from "@/lib/imageFallback";
 
 const STATS = [
   {
-    value: 20,
-    suffix: "+",
-    label: "Team Members",
+    value: "30",
+    suffix: " pcs",
+    label: "Minimum Order",
     path: "company.stat1Label",
     className: "left-0 top-3 -translate-x-1 sm:-translate-x-4 lg:-translate-x-6",
   },
   {
-    value: 50,
+    value: "100",
     suffix: " m²",
-    label: "Workshop",
+    label: "Our Own Factory",
     path: "company.stat2Label",
     className: "right-0 top-2 translate-x-1 sm:translate-x-3 lg:translate-x-5",
   },
   {
-    value: 10,
+    value: "Paid",
     suffix: "",
-    label: "Years International Trade",
+    label: "Affordable Sampling",
     path: "company.stat3Label",
     className: "left-0 top-1/2 -translate-x-1 -translate-y-1/2 sm:-translate-x-5 lg:-translate-x-8",
   },
   {
-    value: 100,
-    suffix: "+",
-    label: "Materials",
+    value: "Fast",
+    suffix: "",
+    label: "Turnaround",
     path: "company.stat4Label",
     className: "right-0 top-1/2 translate-x-1 -translate-y-1/2 sm:translate-x-4 lg:translate-x-6",
   },
   {
-    value: 5,
-    suffix: "+",
-    label: "Manufacturing Suppliers",
+    value: "Across Industries",
+    suffix: "",
+    label: "Supply Chain Support",
     path: "company.stat5Label",
     className: "bottom-2 left-1/2 -translate-x-1/2 sm:-bottom-3",
   },
@@ -83,54 +83,26 @@ const MEMBERS = [
   },
 ] as const;
 
-function useCountUp(target: number, active: boolean, durationMs = 1400) {
-  const [value, setValue] = useState(0);
-
-  useEffect(() => {
-    if (!active) return;
-
-    let frame = 0;
-    const start = performance.now();
-
-    const tick = (now: number) => {
-      const progress = Math.min((now - start) / durationMs, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setValue(Math.round(target * eased));
-      if (progress < 1) {
-        frame = requestAnimationFrame(tick);
-      }
-    };
-
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [active, target, durationMs]);
-
-  return active ? value : 0;
-}
-
 function StatTag({
   value,
   suffix,
   label,
   path,
   className,
-  active,
 }: {
-  value: number;
+  value: string;
   suffix: string;
   label: string;
   path: string;
   className: string;
-  active: boolean;
 }) {
-  const counted = useCountUp(value, active);
 
   return (
     <div
       className={`absolute z-10 rounded-2xl border border-white/70 bg-white/95 px-3.5 py-2.5 shadow-lg shadow-slate-900/10 backdrop-blur-sm sm:px-4 sm:py-3 ${className}`}
     >
       <p className="text-lg font-bold tabular-nums text-amber-600 sm:text-xl">
-        {counted}
+        {value}
         {suffix}
       </p>
       <p className="mt-0.5 text-[11px] font-medium leading-snug text-slate-500 sm:text-xs">
@@ -143,26 +115,6 @@ function StatTag({
 export default function AboutCompany() {
   const [openCapability, setOpenCapability] = useState<number | null>(0);
   const { isEditMode } = useCMS();
-  const visualRef = useRef<HTMLDivElement>(null);
-  const [statsActive, setStatsActive] = useState(false);
-
-  useEffect(() => {
-    const el = visualRef.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setStatsActive(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.35 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <section className="bg-white py-20 lg:py-28">
@@ -197,7 +149,7 @@ export default function AboutCompany() {
             </div>
           </div>
 
-          <div ref={visualRef} className="relative mx-auto w-full max-w-xl px-4 sm:px-8 lg:mx-0 lg:max-w-none">
+          <div className="relative mx-auto w-full max-w-xl px-4 sm:px-8 lg:mx-0 lg:max-w-none">
             <div className="relative aspect-[16/11] overflow-hidden rounded-3xl bg-slate-100 shadow-xl ring-1 ring-slate-200/80 sm:aspect-[3/2]">
               <EditableImage
                 path="company.image"
@@ -216,7 +168,6 @@ export default function AboutCompany() {
                 label={stat.label}
                 path={stat.path}
                 className={stat.className}
-                active={statsActive}
               />
             ))}
           </div>

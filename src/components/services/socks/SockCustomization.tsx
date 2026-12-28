@@ -41,7 +41,7 @@ const options: ServiceCustomizationOption[] = [
       "Embroidered logos & icons",
       "Custom woven labels & grip dots",
     ],
-    note: "Pantone color matching included",
+    note: "Pantone color matching quoted for your project",
     cta: "View Pattern Options",
   },
   {
@@ -54,7 +54,7 @@ const options: ServiceCustomizationOption[] = [
       "EU 35–48, US 5–14",
       "Custom size charts for niche markets",
     ],
-    note: "Size sampling included",
+    note: "Size sampling available for a quoted fee",
     cta: "View Size Options",
   },
   {

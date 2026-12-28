@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { serviceGroups } from "@/lib/navigation";
+import { isUnpublishedServiceSlug } from "@/lib/unpublishedPaths";
 import { CMSProvider } from "@/contexts/CMSContext";
 import { EditableText } from "@/components/cms";
 import { PageEditToolbar } from "@/components/cms/PageEditToolbar";
@@ -42,7 +43,7 @@ export default function ServicesPageClient({
             <section key={group.titleEn}>
               <h2 className="text-xl font-semibold text-amber-600">{group.titleEn}</h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {group.items.map((item) => (
+                {group.items.filter((item) => !isUnpublishedServiceSlug(item.slug)).map((item) => (
                   <Link
                     key={item.slug}
                     href={`/services/${item.slug}/`}

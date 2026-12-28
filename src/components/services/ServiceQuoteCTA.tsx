@@ -1,3 +1,4 @@
+import { MANUFACTURING_COPY } from "@/lib/manufacturingCopy";
 import { QuoteButton } from "@/components/contact/QuoteButton";
 
 interface ServiceQuoteCTAProps {
@@ -11,12 +12,12 @@ interface ServiceQuoteCTAProps {
 }
 
 export default function ServiceQuoteCTA({
-  badge = "Free Sample Available",
+  badge = MANUFACTURING_COPY.sampling,
   title,
   titleHighlight,
   subtitle,
   buttonText = "Get a Free Quote",
-  footnote = "MOQ as low as 100 PCS · Sample ready in 3–5 days · OEKO-TEX certified",
+  footnote = MANUFACTURING_COPY.footnote,
   productCategory,
 }: ServiceQuoteCTAProps) {
   return (

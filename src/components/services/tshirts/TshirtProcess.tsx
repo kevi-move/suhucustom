@@ -4,7 +4,7 @@ const steps = [
     step: "01",
     title: "Design & Sampling",
     description:
-      "We refine your artwork/tech pack and produce a pre-production sample for approval (3–5 days).",
+      "We refine your artwork/tech pack and produce a pre-production sample for approval. Sample fees and timing are agreed before development.",
     image: "/generated/services/t-shirts/custom-t-shirt-design-sampling-tech-pack-fabric-swatches.png",
   },
   {

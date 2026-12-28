@@ -37,7 +37,7 @@ const FAQS = [
   {
     question: "How long does it take to make custom T-shirts?",
     answer:
-      "The production timeline depends on the product specifications, sampling requirements, order quantity, and customization details. It is usually two weeks to a month.",
+      "We offer fast turnaround, with sampling and bulk production scheduled separately. Timing depends on fabric availability, design, quantity, and decoration. We confirm the delivery schedule before work begins.",
   },
   {
     question: "What is the best custom T-shirt site?",

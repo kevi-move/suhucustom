@@ -20,7 +20,7 @@ const features = [
   {
     title: "Custom Jacquard Patterns",
     description:
-      "Intricate woven logos, borders, and designs that become part of the towel fabric — never fading or peeling.",
+      "Woven logos, borders, and designs form part of the towel fabric. Colorfastness and care requirements are confirmed for the selected yarn and finish.",
     image: "/generated/services/towels/custom-towel-jacquard-pattern-woven-border-samples.png",
   },
   {
@@ -32,7 +32,7 @@ const features = [
   {
     title: "Eco-Friendly Dyeing",
     description:
-      "Reactive dyeing with Oeko-Tex certified colorants — vibrant, colorfast, and safe for skin contact.",
+      "Reactive dyeing supports a range of colors. Material testing and any required certification are checked for the selected fabric and intended use.",
     image: "/generated/services/towels/custom-towel-eco-friendly-dyeing-colorfast-lab-dips.png",
   },
 ];

@@ -1,3 +1,4 @@
+import { MANUFACTURING_COPY } from "@/lib/manufacturingCopy";
 import ServiceQuoteCTA from "@/components/services/ServiceQuoteCTA";
 
 export default function TowelCTA() {
@@ -6,7 +7,7 @@ export default function TowelCTA() {
       productCategory="Towels"
       title="Ready to Create Your"
       titleHighlight="Custom Towels"
-      subtitle="Get a free quote and sample in 3 days — no obligation to order."
+      subtitle={MANUFACTURING_COPY.quote}
     />
   );
 }

@@ -1,3 +1,4 @@
+import { MANUFACTURING_COPY } from "@/lib/manufacturingCopy";
 import ServiceQuoteCTA from "@/components/services/ServiceQuoteCTA";
 
 export default function TshirtCTA() {
@@ -6,7 +7,7 @@ export default function TshirtCTA() {
       productCategory="T-shirts"
       title="Ready to Create Your"
       titleHighlight="Custom T-Shirts"
-      subtitle="Get a free quote and sample in 3 days — no obligation to order."
+      subtitle={MANUFACTURING_COPY.quote}
     />
   );
 }

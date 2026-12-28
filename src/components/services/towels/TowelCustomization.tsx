@@ -12,7 +12,7 @@ const options: ServiceCustomizationOption[] = [
     highlights: [
       "100% Egyptian Cotton (500–900 GSM)",
       "Turkish Cotton — quick-dry & lightweight",
-      "Organic Cotton — GOTS certified",
+      "Organic Cotton — certification scope confirmed during sourcing",
       "Microfiber Blend — ultra-lightweight travel towels",
     ],
     note: "Custom GSM & blend ratios available",
@@ -54,7 +54,7 @@ const options: ServiceCustomizationOption[] = [
       "Bleached white for hotel/spa",
       "Pantone color matching for brands",
     ],
-    note: "Color fastness 4+ rating guaranteed",
+    note: "Colorfastness targets and test methods agreed before production",
     cta: "View Color Options",
   },
   {

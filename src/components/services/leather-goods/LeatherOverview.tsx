@@ -1,12 +1,8 @@
+import { MANUFACTURING_STATS } from "@/lib/manufacturingCopy";
 import { resolveImageSrc } from "@/lib/imageFallback";
 import Link from "next/link";
 
-const stats = [
-  { value: "10,000+", label: "Pieces Produced / Month" },
-  { value: "6+", label: "Craftsmanship Stations" },
-  { value: "80+", label: "Master Artisans" },
-  { value: "3,000+ ㎡", label: "Workshop Area" },
-];
+const stats = MANUFACTURING_STATS;
 
 export default function LeatherOverview() {
   return (
@@ -61,12 +57,12 @@ export default function LeatherOverview() {
               />
             </div>
             <div className="absolute -right-3 top-8 rounded-2xl bg-white px-5 py-3 shadow-lg ring-1 ring-slate-100 sm:-right-6">
-              <p className="text-xl font-extrabold text-slate-900">50+</p>
-              <p className="text-xs text-slate-500">Countries Shipped</p>
+              <p className="text-xl font-extrabold text-slate-900">Global</p>
+              <p className="text-xs text-slate-500">Shipping Arranged by Destination</p>
             </div>
             <div className="absolute -left-3 bottom-12 rounded-2xl bg-white px-5 py-3 shadow-lg ring-1 ring-slate-100 sm:-left-6">
-              <p className="text-xl font-extrabold text-slate-900">2,000+</p>
-              <p className="text-xs text-slate-500">Brand Partners</p>
+              <p className="text-xl font-extrabold text-slate-900">OEM / ODM</p>
+              <p className="text-xs text-slate-500">Custom Product Support</p>
             </div>
           </div>
         </div>

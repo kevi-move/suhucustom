@@ -4,7 +4,7 @@ const steps = [
     step: "01",
     title: "Design & Sampling",
     description:
-      "We refine your artwork, select materials, and produce a sample hat for your approval (1–3 days).",
+      "We refine your artwork, select materials, and produce a sample hat for your approval.",
     image: "YOUR_HAT_PROCESS_DESIGN_IMAGE_URL",
   },
   {

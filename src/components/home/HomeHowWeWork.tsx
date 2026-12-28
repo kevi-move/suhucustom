@@ -76,10 +76,10 @@ export default function HomeHowWeWork() {
 
         <div className="mt-10 flex justify-center">
           <QuoteButton
-            title="Start Your Instant Quote"
+            title="Request a Custom Quote"
             className="inline-flex items-center justify-center rounded-lg bg-amber-500 px-8 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-amber-400"
           >
-            <EditableText path="howWeWork.ctaText" value="Start Your Instant Quote" />
+            <EditableText path="howWeWork.ctaText" value="Request a Custom Quote" />
           </QuoteButton>
         </div>
       </div>

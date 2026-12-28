@@ -14,7 +14,7 @@ export function collectUiStringCatalog(): Record<string, string> {
     "nav.resource": "Resource",
     "nav.contact": "Contact Us",
     "nav.allPosts": "All Posts",
-    "nav.requestQuote": "Get an Instant Quote",
+    "nav.requestQuote": "Request a Custom Quote",
     "footer.viewAllServices": "View all services →",
     "footer.tagline":
       "Premium custom apparel & wholesale manufacturing—powering brands and retailers worldwide.",

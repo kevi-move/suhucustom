@@ -41,7 +41,7 @@ const options: ServiceCustomizationOption[] = [
       "Laser engraving for precision logos",
       "Custom woven & leather labels",
     ],
-    note: "Custom die creation included",
+    note: "Custom die costs quoted before development",
     cta: "View Branding Options",
   },
   {
@@ -54,7 +54,7 @@ const options: ServiceCustomizationOption[] = [
       "Matte, glossy, or distressed finishes",
       "Custom Pantone color matching",
     ],
-    note: "Color swatch sampling included",
+    note: "Color swatch sampling quoted separately",
     cta: "View Color Options",
   },
   {

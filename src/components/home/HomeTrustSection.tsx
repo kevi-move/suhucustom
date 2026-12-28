@@ -7,44 +7,8 @@ import { useCMS } from "@/contexts/CMSContext";
 
 type Review = { image: string; quote: string; author: string };
 
-const DEFAULT_REVIEWS: Review[] = [
-  {
-    image:
-      "/generated/homepage-seo-images/customer-review-germany-custom-apparel-quality-delivery.png",
-    quote: "Great quality, fast delivery! Will order again.",
-    author: "Brand X, Germany",
-  },
-  {
-    image:
-      "/generated/homepage-seo-images/customer-review-usa-western-sizing-apparel-samples.png",
-    quote: "Communication was smooth and they understood Western sizing very well.",
-    author: "Retailer Y, USA",
-  },
-  {
-    image:
-      "/generated/homepage-seo-images/customer-review-uk-private-label-hoodie-tech-pack.png",
-    quote: "Our private label hoodies turned out exactly like our tech packs.",
-    author: "Streetwear Label, UK",
-  },
-  {
-    image:
-      "/generated/homepage-seo-images/customer-review-canada-seasonal-activewear-drops.png",
-    quote: "Reliable partner for our seasonal activewear drops.",
-    author: "E‑commerce Brand, Canada",
-  },
-  {
-    image:
-      "/generated/homepage-seo-images/customer-review-france-boutique-apparel-moq-pricing.png",
-    quote: "MOQ and pricing work perfectly for our growing brand.",
-    author: "Boutique Chain, France",
-  },
-  {
-    image:
-      "/generated/homepage-seo-images/customer-review-australia-sports-club-bulk-sample-match.png",
-    quote: "Samples arrived quickly and bulk matched the approved sample.",
-    author: "Sports Club, Australia",
-  },
-];
+// Only display customer feedback supplied and verified through the CMS.
+const DEFAULT_REVIEWS: Review[] = [];
 
 export default function HomeTrustSection() {
   const { getDisplayValue } = useCMS();
@@ -63,6 +27,8 @@ export default function HomeTrustSection() {
 
   const current = reviews[index] ?? DEFAULT_REVIEWS[0];
   const defaults = DEFAULT_REVIEWS[index] ?? DEFAULT_REVIEWS[0];
+
+  if (!current) return null;
 
   return (
     <div className="bg-white py-16 sm:py-20">

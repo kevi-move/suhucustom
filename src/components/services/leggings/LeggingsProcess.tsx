@@ -4,7 +4,7 @@ const steps = [
     step: "01",
     title: "Design & Sampling",
     description:
-      "We refine your artwork/tech pack and produce a pre-production sample for approval (3–5 days), including fabric stretch, fit, and wash-testing.",
+      "We refine your artwork/tech pack and produce a pre-production sample for approval, including fabric stretch, fit, and wash-testing.",
     image: "/generated/services/leggings/custom-leggings-design-sampling-tech-pack-stretch-swatches.png",
   },
   {

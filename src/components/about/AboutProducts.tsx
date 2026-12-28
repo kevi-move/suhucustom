@@ -31,7 +31,7 @@ const publishedSlugs = new Set(
 );
 
 function hrefForSlug(slug: string): string {
-  return publishedSlugs.has(slug) ? `/services/${slug}/` : "/";
+  return publishedSlugs.has(slug) ? `/services/${slug}/` : "/contact-us/";
 }
 
 export default function AboutProducts() {

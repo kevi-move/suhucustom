@@ -1,12 +1,8 @@
+import { MANUFACTURING_STATS } from "@/lib/manufacturingCopy";
 import { resolveImageSrc } from "@/lib/imageFallback";
 import Link from "next/link";
 
-const stats = [
-  { value: "80,000+", label: "Pieces Produced / Month" },
-  { value: "6+", label: "Specialized Fabric Types" },
-  { value: "180+", label: "Skilled Workers" },
-  { value: "5,000+ ㎡", label: "Factory Area" },
-];
+const stats = MANUFACTURING_STATS;
 
 export default function UnderwearOverview() {
   return (
@@ -67,8 +63,8 @@ export default function UnderwearOverview() {
             </div>
 
             <div className="absolute -left-3 bottom-12 rounded-2xl bg-white px-5 py-3 shadow-lg ring-1 ring-slate-100 sm:-left-6">
-              <p className="text-xl font-extrabold text-slate-900">OEKO-TEX</p>
-              <p className="text-xs text-slate-500">Certified Materials</p>
+              <p className="text-xl font-extrabold text-slate-900">Project Review</p>
+              <p className="text-xs text-slate-500">Materials & Testing Requirements</p>
             </div>
           </div>
         </div>

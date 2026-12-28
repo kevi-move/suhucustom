@@ -8,7 +8,7 @@ const features = [
   {
     title: "Premium Leather Sourcing",
     description:
-      "Full-grain, top-grain, and genuine leather sourced from certified tanneries in Italy, India, and China.",
+      "Full-grain, top-grain, and genuine leather options are sourced through our supplier network. Origin and any required certification are confirmed for the selected material.",
     image: "/generated/services/leather-goods/custom-leather-goods-premium-leather-sourcing-swatches.png",
   },
   {

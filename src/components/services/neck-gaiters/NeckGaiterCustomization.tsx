@@ -10,7 +10,7 @@ const options: ServiceCustomizationOption[] = [
     category: "Fabric",
     image: "YOUR_NG_FABRIC_IMAGE_URL",
     highlights: [
-      "Polyester Microfiber (UPF 50+)",
+      "Polyester Microfiber (UV rating subject to fabric test report)",
       "Merino Wool Blend — cold weather",
       "Bamboo / Spandex — eco-stretch",
       "Fleece-Lined — insulated warmth",
@@ -41,7 +41,7 @@ const options: ServiceCustomizationOption[] = [
       "Pantone color matching",
       "Edge-to-edge seamless prints",
     ],
-    note: "Wash-tested 50+ cycles",
+    note: "Wash durability and care requirements agreed for your project",
     cta: "View Printing Options",
   },
   {

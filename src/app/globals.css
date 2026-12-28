@@ -329,3 +329,12 @@ body {
 .llm-instructions ol { list-style: decimal outside; }
 .llm-instructions li + li { margin-top: 0.3rem; }
 .llm-instructions a { color: inherit; text-decoration: underline; }
+
+/*
+ * Dark hero blocks (service pages): paragraphs pasted through the visual editor
+ * arrive without Tailwind classes, so they render black on the dark background.
+ * Keep class-less copy inside dark sections on the light palette.
+ */
+.bg-slate-900 :is(p, li, span, strong, em, a):not([class]) {
+  color: rgb(226 232 240);
+}

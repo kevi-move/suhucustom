@@ -1,12 +1,8 @@
+import { MANUFACTURING_STATS } from "@/lib/manufacturingCopy";
 import { resolveImageSrc } from "@/lib/imageFallback";
 import Link from "next/link";
 
-const stats = [
-  { value: "50,000+", label: "T-Shirts Produced / Month" },
-  { value: "12+", label: "Automated Production Lines" },
-  { value: "200+", label: "Skilled Workers" },
-  { value: "8,000+ ㎡", label: "Factory Area" },
-];
+const stats = MANUFACTURING_STATS;
 
 export default function TshirtOverview() {
   return (
@@ -65,14 +61,14 @@ export default function TshirtOverview() {
 
             {/* Floating badge - top right */}
             <div className="absolute -right-3 top-8 rounded-2xl bg-white px-5 py-3 shadow-lg ring-1 ring-slate-100 sm:-right-6">
-              <p className="text-xl font-extrabold text-slate-900">180+</p>
-              <p className="text-xs text-slate-500">Countries Covered</p>
+              <p className="text-xl font-extrabold text-slate-900">Global</p>
+              <p className="text-xs text-slate-500">Shipping Arranged by Destination</p>
             </div>
 
             {/* Floating badge - bottom left */}
             <div className="absolute -left-3 bottom-12 rounded-2xl bg-white px-5 py-3 shadow-lg ring-1 ring-slate-100 sm:-left-6">
-              <p className="text-xl font-extrabold text-slate-900">10,000+</p>
-              <p className="text-xs text-slate-500">Clients Worldwide</p>
+              <p className="text-xl font-extrabold text-slate-900">OEM / ODM</p>
+              <p className="text-xs text-slate-500">Custom Product Support</p>
             </div>
           </div>
         </div>

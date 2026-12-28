@@ -4,7 +4,7 @@ const steps = [
     step: "01",
     title: "Design & Artwork",
     description:
-      "Our design team converts your artwork into a print-ready template optimized for sublimation (2–3 days).",
+      "Our design team converts your artwork into a print-ready template optimized for sublimation.",
     image: "YOUR_NG_PROCESS_DESIGN_IMAGE_URL",
   },
   {
@@ -25,7 +25,7 @@ const steps = [
     step: "04",
     title: "Cutting & Sewing",
     description:
-      "Precision cutting and overlock stitching create a clean, seamless tubular shape.",
+      "For cut-and-sewn gaiters, cutting and overlock stitching form the tube. Any tubular-knit option is specified separately in the approved sample.",
     image: "YOUR_NG_PROCESS_SEWING_IMAGE_URL",
   },
   {

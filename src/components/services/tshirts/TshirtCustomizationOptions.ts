@@ -37,7 +37,7 @@ export const TSHIRT_CUSTOMIZATION_OPTIONS: ServiceCustomizationOption[] = [
       "Embroidery (3D / Flat)",
       "Heat Transfer & Custom Woven Labels",
     ],
-    note: "Wash-tested for 50+ cycles",
+    note: "Wash durability and care requirements agreed for your project",
     cta: "View Decoration Options",
   },
   {
@@ -48,9 +48,9 @@ export const TSHIRT_CUSTOMIZATION_OPTIONS: ServiceCustomizationOption[] = [
       "Pantone-matched solid colors",
       "Sizes XS – 4XL",
       "Plus size options available",
-      "Custom colorways for 500+ MOQ",
+      "Custom colorway minimums confirmed for the selected fabric",
     ],
-    note: "Color lab dipping included",
+    note: "Color lab dips quoted for your project",
     cta: "View Color Options",
   },
   {

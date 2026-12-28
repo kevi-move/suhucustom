@@ -44,7 +44,7 @@ const options: ServiceCustomizationOption[] = [
       "Custom Woven Labels",
       "Reflective Accents (for safety)",
     ],
-    note: "Wash-tested for 50+ cycles",
+    note: "Wash durability and care requirements agreed for your project",
     cta: "View Decoration Options",
   },
   {
@@ -57,7 +57,7 @@ const options: ServiceCustomizationOption[] = [
       "Sizes XS – 4XL",
       "Plus size options available",
     ],
-    note: "Color lab dipping included",
+    note: "Color lab dips quoted for your project",
     cta: "View Color Options",
   },
   {

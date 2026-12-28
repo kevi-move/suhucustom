@@ -4,7 +4,7 @@ const steps = [
     step: "01",
     title: "Design & Sampling",
     description:
-      "We digitize your artwork and produce a pre-production sample with your chosen fabric and decoration (3–5 days).",
+      "We digitize your artwork and produce a pre-production sample with your chosen fabric and decoration.",
     image: "/generated/services/cushion-covers/custom-cushion-cover-design-sampling-fabric-swatches-prototype.png",
   },
   {

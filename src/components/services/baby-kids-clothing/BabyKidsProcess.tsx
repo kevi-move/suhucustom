@@ -4,7 +4,7 @@ const steps = [
     step: "01",
     title: "Design & Safety Sampling",
     description:
-      "We review your brand guidelines, style specs and safety requirements, then produce a pre-production sample within 3-5 days, including softness, safety and fit testing for the target age group.",
+      "We review your brand guidelines, style specs and safety requirements, then produce a pre-production sample, including softness, safety and fit testing for the target age group.",
     image: "YOUR_BABYKIDS_PROCESS_DESIGN_IMAGE_URL",
   },
   {
@@ -39,7 +39,7 @@ const steps = [
     step: "06",
     title: "Safety & Quality Inspection",
     description:
-      "Every piece is individually checked for safety compliance, softness, stitching quality and branding, with full safety certification before packaging.",
+      "Products are checked against the approved sample and agreed inspection requirements. Any required safety testing and documentation are confirmed for the destination market.",
     image: "YOUR_BABYKIDS_PROCESS_QC_IMAGE_URL",
   },
   {

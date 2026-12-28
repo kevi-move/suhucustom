@@ -1,11 +1,11 @@
-export const factorySubtitle = "With our own garment production facility and a network of specialized manufacturing partners, we cover a wide range of custom apparel, from T-shirts and hoodies to jeans, jackets, and more.";
+export const factorySubtitle = "Our own 100 m² garment factory is backed by an established network of material suppliers, specialist processors, and manufacturing partners. Together, these resources support custom products across industries, with MOQ from 30 pieces, affordable paid sampling, and fast turnaround. The facilities below represent our production network; they are not all owned by SuhuCustom.";
 
 // Replace these placeholder paths with approved factory photographs.
 export const factories = [
   {
     "id": "t-shirts",
     "title": "T-Shirt & Casual Wear Factory",
-    "description": "Our T-shirt factory specializes in custom T-shirts and casual wear, covering fabric cutting, sewing, printing, embroidery, and garment finishing. From basic crewneck T-shirts to oversized and custom-designed styles, we handle different fabrics, fits, and branding requirements.",
+    "description": "Our manufacturing network supports T-shirt production and specializes in custom T-shirts and casual wear, covering fabric cutting, sewing, printing, embroidery, and garment finishing. From basic crewneck T-shirts to oversized and custom-designed styles, we handle different fabrics, fits, and branding requirements.",
     "images": [
       {
         "src": "/our-factory/t-shirts-1.svg",
@@ -37,7 +37,7 @@ export const factories = [
   {
     "id": "hoodies",
     "title": "Hoodies & Sweatshirts Factory",
-    "description": "Our hoodie factory specializes in custom hoodies, sweatshirts, and sweatpants, covering fabric cutting, sewing, ribbing, printing, embroidery, and other garment details. We handle various styles, including pullover hoodies, zip-up hoodies, oversized fits, and matching sets.",
+    "description": "Our manufacturing network supports hoodie production and specializes in custom hoodies, sweatshirts, and sweatpants, covering fabric cutting, sewing, ribbing, printing, embroidery, and other garment details. We handle various styles, including pullover hoodies, zip-up hoodies, oversized fits, and matching sets.",
     "images": [
       {
         "src": "/our-factory/hoodies-1.svg",
@@ -69,7 +69,7 @@ export const factories = [
   {
     "id": "denim",
     "title": "Denim & Jeans Factory",
-    "description": "Our denim factory specializes in custom jeans and denim garments, covering pattern making, fabric cutting, sewing, washing, distressing, and finishing. From classic jeans to wide-leg, straight-leg, and custom denim styles, we handle different designs and denim constructions.",
+    "description": "Our manufacturing network supports denim production and specializes in custom jeans and denim garments, covering pattern making, fabric cutting, sewing, washing, distressing, and finishing. From classic jeans to wide-leg, straight-leg, and custom denim styles, we handle different designs and denim constructions.",
     "images": [
       {
         "src": "/our-factory/denim-1.svg",
@@ -101,7 +101,7 @@ export const factories = [
   {
     "id": "outerwear",
     "title": "Jackets & Outerwear Factory",
-    "description": "Our outerwear factory covers the production of custom jackets, coats, windbreakers, and other outerwear, including fabric cutting, sewing, lining, zipper installation, and finishing. We handle different garment constructions, materials, and functional details for various outerwear styles.",
+    "description": "Our manufacturing network supports the production of custom jackets, coats, windbreakers, and other outerwear, including fabric cutting, sewing, lining, zipper installation, and finishing. We handle different garment constructions, materials, and functional details for various outerwear styles.",
     "images": [
       {
         "src": "/our-factory/outerwear-1.svg",
@@ -133,7 +133,7 @@ export const factories = [
   {
     "id": "activewear",
     "title": "Activewear & Sportswear Factory",
-    "description": "Our activewear factory specializes in leggings, sports bras, gym wear, and other sportswear, covering fabric cutting, stretch sewing, flatlock stitching, elastic application, and garment finishing. We handle different stretch fabrics, fits, and construction requirements for custom activewear.",
+    "description": "Our manufacturing network supports activewear production and specializes in leggings, sports bras, gym wear, and other sportswear, covering fabric cutting, stretch sewing, flatlock stitching, elastic application, and garment finishing. We handle different stretch fabrics, fits, and construction requirements for custom activewear.",
     "images": [
       {
         "src": "/our-factory/activewear-1.svg",
@@ -165,7 +165,7 @@ export const factories = [
   {
     "id": "hats-caps",
     "title": "Hats & Caps Factory",
-    "description": "Our hat factory specializes in custom hats and caps, including baseball caps, bucket hats, trucker hats, and beanies. Production covers fabric cutting, panel stitching, brim shaping, embroidery, and finishing to meet different styles, materials, and branding requirements.",
+    "description": "Our manufacturing network supports hat production and specializes in custom hats and caps, including baseball caps, bucket hats, trucker hats, and beanies. Production covers fabric cutting, panel stitching, brim shaping, embroidery, and finishing to meet different styles, materials, and branding requirements.",
     "images": [
       {
         "src": "/our-factory/hats-caps-1.svg",

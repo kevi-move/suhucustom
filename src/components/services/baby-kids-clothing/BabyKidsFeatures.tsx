@@ -8,7 +8,7 @@ const features = [
   {
     title: "Baby-Safe Ultra-Soft Fabric Sourcing",
     description:
-      "We exclusively source OEKO-TEX Standard 100 Class 1 certified fabrics, the highest safety grade for baby and children's wear, meaning all materials are free of harmful chemicals, toxins, azo dyes and irritants. Our selection includes ultra-soft organic cotton, breathable bamboo viscose and gentle interlock cotton, designed specifically for delicate, sensitive children's skin. All fabrics are pre-washed and pre-shrunk to prevent shrinkage after wear and washing, ensuring long-lasting fit and softness.",
+      "We source soft fabrics suitable for the intended age group and use. Material composition, shrinkage, and any required certification are reviewed before production.",
     image: "YOUR_BABYKIDS_SAFE_FABRIC_IMAGE_URL",
   },
   {
@@ -26,7 +26,7 @@ const features = [
   {
     title: "Strict Safety & Quality Control",
     description:
-      "We follow a rigorous 6-step inspection process tailored for children's apparel: fabric safety and softness test, pre-shrinking treatment, precision cutting, skin-friendly stitching, safe branding application, and final safety and finish check. Every piece is inspected for choking hazards, rough edges, toxic materials and sizing consistency, ensuring full compliance with CPSIA, OEKO-TEX and global children's clothing safety regulations, with zero defects guaranteed.",
+      "We check materials, seams, trims, measurements, and finishing against the approved sample. Destination-market safety requirements and testing are agreed before production.",
     image: "YOUR_BABYKIDS_SAFETY_QC_IMAGE_URL",
   },
   {

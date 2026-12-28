@@ -54,7 +54,7 @@ const options: ServiceCustomizationOption[] = [
       "Lace & Mesh Overlays",
       "Custom Elastic Waistband Prints",
     ],
-    note: "Color lab dipping included",
+    note: "Color lab dips quoted for your project",
     cta: "View Color Options",
   },
   {

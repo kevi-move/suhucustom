@@ -14,7 +14,7 @@ const features = [
   {
     title: "Sublimation Printing",
     description:
-      "Vibrant, all-over digital sublimation prints that won't fade, crack, or peel — even after 100+ washes.",
+      "All-over sublimation supports detailed color designs. Wash durability and care instructions are reviewed for the selected fabric and print.",
     image: "/generated/services/swimwear/custom-swimwear-sublimation-printing-tropical-patterns.png",
   },
   {

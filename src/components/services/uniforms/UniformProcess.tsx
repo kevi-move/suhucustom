@@ -4,7 +4,7 @@ const steps = [
     step: "01",
     title: "Design & Sampling",
     description:
-      "We review your brand guidelines, uniform style requirements and branding specs, then produce a pre-production sample for approval within 3-5 days, including fit, fabric and branding testing to match your exact needs.",
+      "We review your brand guidelines, uniform style requirements and branding specs, then produce a pre-production sample for approval, including fit, fabric and branding testing to match your exact needs.",
     image: "YOUR_UNIFORM_PROCESS_DESIGN_IMAGE_URL",
   },
   {

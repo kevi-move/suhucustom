@@ -18,7 +18,7 @@ export const FAQ_DEFAULTS = {
   q6: "Can I Send You My Own Design?",
   a6: "Yes. You can send us your design, tech pack, reference images, measurements, or product samples. We’ll review your requirements and discuss how to develop the product.",
   q7: "Do You Make Products Other Than Clothing?",
-  a7: "Yes. We work with a range of custom soft goods, including apparel, gloves, hats, bags, socks, bedding, home textiles, and other textile products.",
+  a7: "Yes. Alongside apparel and soft goods, our established supplier network supports custom sourcing and manufacturing requests across industries. Send your design, material requirements, and intended use so we can assess the production route.",
 } as const;
 
 export const ABOUT_REFRESH = {
@@ -37,11 +37,11 @@ export const ABOUT_REFRESH = {
     "We are two sisters building on our family's experience, with a shared goal of helping more brands bring their clothing ideas to life.",
   ],
   companyTitle: "From Our Workshop to Global Brands",
-  companyIntro: "We combine in-house production, skilled sewing workers, and a network of manufacturing suppliers to support different custom clothing projects.",
+  companyIntro: "Our own 100 m² garment factory and established supplier network support custom manufacturing across a wide range of industries. Start from 30 pieces, with affordable paid sampling and fast production coordination.",
   capabilities: [
-    { title: "Our Own Workshop", body: "Our own production workshop and equipment give us direct involvement in garment manufacturing." },
-    { title: "Experienced Sewing Team", body: "Our production team brings 5 years of garment manufacturing experience, with sewing workers who have decades of hands-on experience across different clothing products." },
-    { title: "Supplier Network", body: "We work with multiple suppliers to source fabrics, trims, and other production materials for different project requirements." },
+    { title: "Our Own Workshop", body: "Our own 100 m² garment factory gives us direct involvement in sampling and production. Specialized partner factories extend the materials and processes we can offer." },
+    { title: "Experienced Sewing Team", body: "Our sewing team works from approved samples and specifications, checking fit, construction, and finishing throughout production." },
+    { title: "Supplier Network", body: "Our established supply chain connects material suppliers, specialist processors, and manufacturing partners. We support projects across industries and review the production route for each product." },
     { title: "OEM & ODM Services", body: "From customer-provided designs and tech packs to product development and private label production, we work with brands to turn their ideas into finished garments." },
   ],
 };
@@ -107,13 +107,13 @@ export const ABOUT_US_DEFAULTS: Record<string, unknown> = {
   company: {
     eyebrow: "About the Company",
     title: "Learn More about our company",
-    body: "Founded in 2025, SuhuCustom is based in Humen, Dongguan, China, with a 50-square-meter workshop and a team backed by 5 years of marketing experience and 10 years of international trade experience. Beyond our own workshop, we manage a network of manufacturing suppliers to support different product types, order volumes, and production requirements.",
+    body: "Founded in 2025, SuhuCustom operates its own 100 m² garment factory in Humen, Dongguan. Our established supplier network supports additional materials, processes, and product categories across industries. We offer MOQ from 30 pieces, affordable paid samples, and fast turnaround with an agreed delivery schedule.",
     image: ABOUT_US_PLACEHOLDER,
-    stat1Label: "Team Members",
-    stat2Label: "Workshop",
-    stat3Label: "Years International Trade",
-    stat4Label: "Materials",
-    stat5Label: "Manufacturing Suppliers",
+    stat1Label: "Minimum Order",
+    stat2Label: "Our Own Factory",
+    stat3Label: "Affordable Sampling",
+    stat4Label: "Turnaround",
+    stat5Label: "Supply Chain Support",
     teamEyebrow: "Our People",
     teamTitle: "Meet Our Team",
     members: {

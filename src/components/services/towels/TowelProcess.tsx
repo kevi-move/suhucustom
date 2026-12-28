@@ -4,7 +4,7 @@ const steps = [
     step: "01",
     title: "Design & Sampling",
     description:
-      "We create your custom jacquard pattern or print design and produce a pre-production sample (5–7 days).",
+      "We create your custom jacquard pattern or print design and produce a pre-production sample.",
     image: "/generated/services/towels/custom-towel-design-sampling-jacquard-swatches-color-cards.png",
   },
   {

@@ -21,7 +21,7 @@ export const CONTACT_FORM_DEFAULTS = {
   submitText: "Send Inquiry",
   sendingText: "Sending...",
   successTitle: "Message sent!",
-  successMessage: "We received your inquiry and will reply within 24 hours.",
+  successMessage: "We received your inquiry and will get back to you shortly.",
   errorMessage: "Failed to send. Please try again.",
 };
 
@@ -34,14 +34,14 @@ export const CONTACT_PAGE_DEFAULTS = {
   },
   inquiry: {
     title: "Send us a message",
-    description: "Fill in the form and we'll get back to you within one business day.",
+    description: "Share your requirements and target delivery date. We will review your project and respond promptly.",
   },
   trust: {
     title: "Why brands choose us",
-    moq: "MOQ from 10 pc",
-    sampling: "Sample in 3–5 days",
-    response: "Reply within 24 hours",
-    certification: "OEKO-TEX certified factory",
+    moq: "MOQ from 30 pcs",
+    sampling: "Affordable paid sampling",
+    response: "Fast turnaround; timing confirmed in your quote",
+    certification: "100 m² own factory + established supplier network",
   },
   directContact: {
     title: "Direct contact",

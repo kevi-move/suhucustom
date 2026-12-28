@@ -4,7 +4,7 @@ const steps = [
     step: "01",
     title: "Design & Sampling",
     description:
-      "We digitize your artwork into a knitting pattern and produce a sample for approval (3–5 days).",
+      "We digitize your artwork into a knitting pattern and produce a sample for approval. Sample fees and timing are agreed before development.",
     image: "/generated/services/socks/custom-sock-design-sampling-knitting-pattern-yarn-swatches.png",
   },
   {

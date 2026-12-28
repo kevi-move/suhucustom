@@ -1,12 +1,8 @@
+import { MANUFACTURING_STATS } from "@/lib/manufacturingCopy";
 import { resolveImageSrc } from "@/lib/imageFallback";
 import Link from "next/link";
 
-const metrics = [
-  { value: "100 PCS", label: "MOQ (Small-Batch Friendly)" },
-  { value: "15–20 Days", label: "Lead Time (Sample + Production)" },
-  { value: "OEKO-TEX", label: "Standard 100, BSCI Certified" },
-  { value: "4+", label: "Performance Fabric Options" },
-];
+const metrics = MANUFACTURING_STATS;
 
 export default function ActivewearOverview() {
   return (
@@ -64,7 +60,7 @@ export default function ActivewearOverview() {
 
             <div className="absolute -right-3 top-8 rounded-2xl bg-white px-5 py-3 shadow-lg ring-1 ring-slate-100 sm:-right-6">
               <p className="text-xl font-extrabold text-slate-900">🌿</p>
-              <p className="text-xs text-slate-500">OEKO-TEX & BSCI</p>
+              <p className="text-xs text-slate-500">Materials Reviewed for Your Project</p>
             </div>
 
             <div className="absolute -left-3 bottom-12 rounded-2xl bg-white px-5 py-3 shadow-lg ring-1 ring-slate-100 sm:-left-6">

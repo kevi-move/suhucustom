@@ -4,7 +4,7 @@ const steps = [
     step: "01",
     title: "Design & Sampling",
     description:
-      "We refine your tech pack, denim style and wash requirements, then produce a pre-production sample for approval within 3-5 days.",
+      "We refine your tech pack, denim style and wash requirements, then produce a pre-production sample for approval. Sample fees and timing are agreed before development.",
     image: "/generated/services/jeans-denim/custom-jeans-design-tech-pack-denim-swatches-patterns.png",
   },
   {

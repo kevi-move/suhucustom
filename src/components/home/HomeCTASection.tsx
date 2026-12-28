@@ -28,7 +28,7 @@ export default function HomeCTASection() {
         <p className="mx-auto mt-4 max-w-2xl text-sm text-slate-200 sm:text-base">
           <EditableText
             path="cta.subtitle"
-            value="Share your tech packs, reference samples or ideas – our team will respond with a clear production solution, lead time and estimated costing within 24 hours."
+            value="Start from 30 pieces with affordable paid sampling and fast turnaround. Share your design, quantity, and target delivery date for a project quote."
           />
         </p>
 
@@ -40,10 +40,10 @@ export default function HomeCTASection() {
             <EditableText path="cta.primaryCtaText" value="Get a Factory Quote" />
           </QuoteButton>
           <Link
-            href="/company/case-studies/"
+            href="/services/"
             className="inline-flex items-center justify-center rounded-full border border-white/60 px-8 py-3 text-sm font-semibold text-white/90 backdrop-blur-sm transition hover:border-amber-300 hover:text-amber-200"
           >
-            <EditableText path="cta.secondaryCtaText" value="View More Case Studies" />
+            <EditableText path="cta.secondaryCtaText" value="Explore Manufacturing Services" />
           </Link>
         </div>
 

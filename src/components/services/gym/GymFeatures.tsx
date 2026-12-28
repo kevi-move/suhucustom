@@ -26,13 +26,13 @@ const features = [
   {
     title: "Strict Quality Control",
     description:
-      "5-step inspection: fabric (stretch/durability test) -> cutting -> sewing -> decoration -> final packaging to ensure zero defects and consistent performance.",
+      "We check materials, measurements, stitching, decoration, and packaging against the approved sample and agreed product specifications.",
     image: "/generated/services/gym-sportswear/custom-gym-sportswear-quality-control-stretch-measurement.png",
   },
   {
     title: "Flexible Customization",
     description:
-      "Fully customizable fits (compression/regular/relaxed), styles (gym tops/shorts/leggings/jackets), sizes (XS-XL), and sweat-resistant custom designs.",
+      "Fully customizable fits (compression/regular/relaxed), styles (gym tops/shorts/leggings/jackets), sizes developed to your approved size chart, and sweat-resistant custom designs.",
     image: "/generated/services/gym-sportswear/custom-gym-sportswear-flexible-customization-styles-colors-sizes.png",
   },
 ];

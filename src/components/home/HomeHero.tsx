@@ -36,10 +36,10 @@ export default function HomeHero() {
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <QuoteButton
-              title="Get an Instant Quote"
+              title="Request a Custom Quote"
               className="inline-flex items-center justify-center rounded-full bg-amber-500 px-7 py-3 text-sm font-medium text-slate-900 shadow-lg shadow-amber-500/30 transition hover:bg-amber-400"
             >
-              <EditableText path="hero.primaryCtaText" value="Get an Instant Quote" />
+              <EditableText path="hero.primaryCtaText" value="Request a Custom Quote" />
             </QuoteButton>
             <Link
               href="/services/t-shirts/"

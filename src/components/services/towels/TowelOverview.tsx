@@ -1,12 +1,8 @@
+import { MANUFACTURING_STATS } from "@/lib/manufacturingCopy";
 import { resolveImageSrc } from "@/lib/imageFallback";
 import Link from "next/link";
 
-const stats = [
-  { value: "300,000+", label: "Towels Produced / Month" },
-  { value: "20+", label: "Jacquard & Dobby Looms" },
-  { value: "180+", label: "Skilled Workers" },
-  { value: "10,000+ ㎡", label: "Factory Area" },
-];
+const stats = MANUFACTURING_STATS;
 
 export default function TowelOverview() {
   return (
@@ -61,12 +57,12 @@ export default function TowelOverview() {
               />
             </div>
             <div className="absolute -right-3 top-8 rounded-2xl bg-white px-5 py-3 shadow-lg ring-1 ring-slate-100 sm:-right-6">
-              <p className="text-xl font-extrabold text-slate-900">120+</p>
-              <p className="text-xs text-slate-500">Countries Shipped</p>
+              <p className="text-xl font-extrabold text-slate-900">Global</p>
+              <p className="text-xs text-slate-500">Shipping Arranged by Destination</p>
             </div>
             <div className="absolute -left-3 bottom-12 rounded-2xl bg-white px-5 py-3 shadow-lg ring-1 ring-slate-100 sm:-left-6">
-              <p className="text-xl font-extrabold text-slate-900">5,000+</p>
-              <p className="text-xs text-slate-500">Hotel &amp; Brand Partners</p>
+              <p className="text-xl font-extrabold text-slate-900">OEM / ODM</p>
+              <p className="text-xs text-slate-500">Custom Product Support</p>
             </div>
           </div>
         </div>

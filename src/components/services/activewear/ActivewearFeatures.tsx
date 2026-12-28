@@ -26,7 +26,7 @@ const features = [
   {
     title: "Strict Quality Control",
     description:
-      "5-step inspection: fabric → cutting → sewing → decoration → final packaging to ensure zero defects and consistent performance.",
+      "We check materials, measurements, stitching, decoration, and packaging against the approved sample and agreed product specifications.",
     image: "/generated/services/activewear-athleisure/custom-activewear-quality-control-stretch-measurement.png",
   },
   {

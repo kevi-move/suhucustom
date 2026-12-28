@@ -17,7 +17,7 @@ export const PAGE_CONTENT_DEFAULTS: Record<EditablePageSlug, Record<string, unkn
       title: "Reliable garment factory for global brands & startups",
       subtitle:
         "From design development to bulk production, Suhu Custom helps you turn ideas into high-quality collections – with flexible MOQ, stable lead time and factory-direct pricing.",
-      primaryCtaText: "Get an Instant Quote",
+      primaryCtaText: "Request a Custom Quote",
       primaryCtaHref: "/contact-us/",
       secondaryCtaText: "View Manufacturing Services",
       secondaryCtaHref: "/services/t-shirts/",
@@ -42,18 +42,18 @@ export const PAGE_CONTENT_DEFAULTS: Record<EditablePageSlug, Record<string, unkn
       eyebrow: "About Our Factory",
       title: "Apparel factory built for brands that care about quality, lead time and communication.",
       body: "Based in China, Suhu Custom focuses on export‑oriented garment manufacturing for Europe and North America. We speak the same language as your buying team – clear specs, transparent costs and predictable timelines.",
-      stat1Label: "Production Capacity",
-      stat1Value: "50,000+ pcs / month",
-      stat1Detail: "Flexible lines for knitwear, activewear & fashion basics.",
+      stat1Label: "Our Own Factory",
+      stat1Value: "100 m²",
+      stat1Detail: "In-house garment production, backed by an established supplier network.",
       stat2Label: "Minimum Order",
-      stat2Value: "MOQ from 10 pcs",
-      stat2Detail: "Tops, bottoms, underwear, accessories & uniforms.",
-      stat3Label: "Quality & Compliance",
-      stat3Value: "Export-Grade Quality Control",
-      stat3Detail: "Inline inspection, final AQL check & full traceability.",
-      stat4Label: "Service Model",
+      stat2Value: "MOQ from 30 pcs",
+      stat2Detail: "Start from 30 pieces; style, color, and unit details are confirmed in your quote.",
+      stat3Label: "Quality Control",
+      stat3Value: "Checks Against Approved Samples",
+      stat3Detail: "Materials, measurements, stitching, decoration, and packaging checked to agreed requirements.",
+      stat4Label: "Supply Chain Support",
       stat4Value: "OEM · ODM · Private Label",
-      stat4Detail: "Tech pack development, fabric sourcing & branding.",
+      stat4Detail: "Material sourcing and manufacturing coordination across industries.",
       ctaText: "Learn More About Our Factory",
     },
     howWeWork: {
@@ -72,7 +72,7 @@ export const PAGE_CONTENT_DEFAULTS: Record<EditablePageSlug, Record<string, unkn
       step4Title: "Bulk Production & Delivery",
       step4Body:
         "Once approved, your product moves into bulk production. Finished goods are checked according to the project requirements before delivery.",
-      ctaText: "Start Your Instant Quote",
+      ctaText: "Request a Custom Quote",
     },
     categories: {
       title: "Core Product Categories",
@@ -106,44 +106,7 @@ export const PAGE_CONTENT_DEFAULTS: Record<EditablePageSlug, Record<string, unkn
         "Real feedback and real partnerships from Europe, North America and beyond. Our clients rely on us for consistent quality, honest communication and on‑time delivery.",
       footnote: "* Click images to view in full size (optional lightbox can be added later).",
       logosLabel: "Selected brands & retailers we work with",
-      reviews: [
-        {
-          image:
-            "/generated/homepage-seo-images/customer-review-germany-custom-apparel-quality-delivery.png",
-          quote: "Great quality, fast delivery! Will order again.",
-          author: "Brand X, Germany",
-        },
-        {
-          image:
-            "/generated/homepage-seo-images/customer-review-usa-western-sizing-apparel-samples.png",
-          quote: "Communication was smooth and they understood Western sizing very well.",
-          author: "Retailer Y, USA",
-        },
-        {
-          image:
-            "/generated/homepage-seo-images/customer-review-uk-private-label-hoodie-tech-pack.png",
-          quote: "Our private label hoodies turned out exactly like our tech packs.",
-          author: "Streetwear Label, UK",
-        },
-        {
-          image:
-            "/generated/homepage-seo-images/customer-review-canada-seasonal-activewear-drops.png",
-          quote: "Reliable partner for our seasonal activewear drops.",
-          author: "E‑commerce Brand, Canada",
-        },
-        {
-          image:
-            "/generated/homepage-seo-images/customer-review-france-boutique-apparel-moq-pricing.png",
-          quote: "MOQ and pricing work perfectly for our growing brand.",
-          author: "Boutique Chain, France",
-        },
-        {
-          image:
-            "/generated/homepage-seo-images/customer-review-australia-sports-club-bulk-sample-match.png",
-          quote: "Samples arrived quickly and bulk matched the approved sample.",
-          author: "Sports Club, Australia",
-        },
-      ],
+      reviews: [],
     },
     caseStudies: {
       eyebrow: "Case Studies",
@@ -155,69 +118,16 @@ export const PAGE_CONTENT_DEFAULTS: Record<EditablePageSlug, Record<string, unkn
       outcomeLabel: "Outcome",
       viewDetails: "View Details",
       footerNote: "Fits your category? We can create a similar project.",
-      cases: [
-        {
-          id: "activewear",
-          title: "US Sports Brand – Performance Activewear Capsule",
-          category: "Tops & Activewear",
-          cover: "/generated/home/case-activewear.png",
-          requirement: "OEM Activewear for US sports brand | MOQ 500 pcs / style",
-          highlights: [
-            "Custom sublimation print",
-            "Moisture‑wicking recycled fabric",
-            "15‑day repeat delivery",
-          ],
-          result: "Sell‑through rate 82% in first 8 weeks, extended to 3rd season.",
-        },
-        {
-          id: "underwear",
-          title: "European DTC Label – Seamless Underwear Collection",
-          category: "Bottoms & Underwear",
-          cover: "/generated/home/case-underwear.png",
-          requirement: "ODM underwear line with branded waistband | MOQ 300 pcs / colour",
-          highlights: [
-            "Soft touch micro‑modal",
-            "Custom jacquard elastic",
-            "Color‑matched packaging",
-          ],
-          result: "Return rate under 2%, average review score 4.8 / 5.",
-        },
-        {
-          id: "streetwear",
-          title: "UK Streetwear Brand – Heavyweight Hoodie Program",
-          category: "Accessories & Outerwear",
-          cover: "/generated/home/case-hoodies.png",
-          requirement: "Oversized hoodies with puff print logo | MOQ 800 pcs total",
-          highlights: [
-            "460gsm brushed fleece",
-            "Puff & 3D embroidery logo",
-            "Bulk produced within 25 days",
-          ],
-          result: "First drop sold out in 48 hours; reordered 2x within the season.",
-        },
-        {
-          id: "uniforms",
-          title: "Global Franchise – Staff Uniform & Kids Merch",
-          category: "Uniforms & Kids",
-          cover: "/generated/home/case-uniforms.png",
-          requirement: "Uniform polos and kids T‑shirts for 50+ stores worldwide",
-          highlights: [
-            "Color‑fastness tested to EU standard",
-            "Size grading for EU & US markets",
-            "Consolidated multi‑country shipping",
-          ],
-          result: "On‑brand, consistent look across all markets with simplified re‑ordering.",
-        },
-      ],
+      cases: [],
     },
     cta: {
       title: "Let's build your next collection together.",
       subtitle:
-        "Share your tech packs, reference samples or ideas — our team will respond with a clear production solution.",
+        "Start from 30 pieces with affordable paid sampling and fast turnaround. Share your design, quantity, and target delivery date for a project quote.",
       primaryCtaText: "Get a Factory Quote",
       primaryCtaHref: "/contact-us/",
-      secondaryCtaText: "View More Case Studies",
-      secondaryCtaHref: "/company/case-studies/",
+      secondaryCtaText: "Explore Manufacturing Services",
+      secondaryCtaHref: "/services/",
       backgroundImage: "/generated/home/cta-background.png",
     },
     faqs: { ...FAQ_DEFAULTS },

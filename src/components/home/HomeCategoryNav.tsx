@@ -5,6 +5,7 @@ import { useState } from "react";
 import { EditableImage, EditableText } from "@/components/cms";
 import { useCMS } from "@/contexts/CMSContext";
 import { serviceGroups } from "@/lib/navigation";
+import { isUnpublishedServiceSlug } from "@/lib/unpublishedPaths";
 import { categoryImages } from "@/lib/generated/categoryImages";
 
 const DEFAULT_TAGLINES: Record<string, string> = {
@@ -35,7 +36,7 @@ export default function HomeCategoryNav() {
   );
 
   const allServiceItems = serviceGroups.flatMap((group) =>
-    group.items.map((item) => ({
+    group.items.filter((item) => !isUnpublishedServiceSlug(item.slug)).map((item) => ({
       slug: item.slug,
       title: item.nameEn,
       href: `/services/${item.slug}/`,

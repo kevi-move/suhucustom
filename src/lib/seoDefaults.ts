@@ -95,7 +95,7 @@ export const STATIC_SEO: Record<string, SeoDefaults> = {
   "/contact-us": {
     title: `Contact Us | Get a Factory Quote | ${BRAND}`,
     description:
-      "Request a custom apparel manufacturing quote. Share your product, MOQ and timeline — our Dongguan factory team replies within 24 hours.",
+      "Request a custom apparel manufacturing quote. Share your product, MOQ and timeline — our Dongguan team offers MOQ from 30 pieces, affordable paid sampling and fast turnaround.",
     keywords: [
       ...BASE_KEYWORDS,
       "clothing factory quote",

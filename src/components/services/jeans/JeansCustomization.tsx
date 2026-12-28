@@ -41,7 +41,7 @@ const options: ServiceCustomizationOption[] = [
       "Patches and embroidery add-ons",
       "Sanding and tonal dye effects",
     ],
-    note: "Color and wash consistency testing included",
+    note: "Color and wash testing agreed before production",
     cta: "View Finishing Options",
   },
   {

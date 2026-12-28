@@ -4,7 +4,7 @@ const steps = [
     step: "01",
     title: "Design & Prototyping",
     description:
-      "Our designers create detailed tech packs and produce a handmade prototype for your approval (5–7 days).",
+      "Our designers create detailed tech packs and produce a handmade prototype for your approval.",
     image: "/generated/services/leather-goods/custom-leather-goods-design-prototyping-tech-pack-patterns.png",
   },
   {

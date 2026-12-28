@@ -1,12 +1,8 @@
+import { MANUFACTURING_STATS } from "@/lib/manufacturingCopy";
 import { resolveImageSrc } from "@/lib/imageFallback";
 import Link from "next/link";
 
-const stats = [
-  { value: "60,000+", label: "Hats Produced / Month" },
-  { value: "15+", label: "Hat Styles Available" },
-  { value: "100+", label: "Skilled Workers" },
-  { value: "3,500+ ㎡", label: "Factory Area" },
-];
+const stats = MANUFACTURING_STATS;
 
 export default function HatOverview() {
   return (
@@ -62,13 +58,13 @@ export default function HatOverview() {
             </div>
 
             <div className="absolute -right-3 top-8 rounded-2xl bg-white px-5 py-3 shadow-lg ring-1 ring-slate-100 sm:-right-6">
-              <p className="text-xl font-extrabold text-slate-900">500+</p>
-              <p className="text-xs text-slate-500">Brand Partners</p>
+              <p className="text-xl font-extrabold text-slate-900">OEM / ODM</p>
+              <p className="text-xs text-slate-500">Custom Product Support</p>
             </div>
 
             <div className="absolute -left-3 bottom-12 rounded-2xl bg-white px-5 py-3 shadow-lg ring-1 ring-slate-100 sm:-left-6">
-              <p className="text-xl font-extrabold text-slate-900">24h</p>
-              <p className="text-xs text-slate-500">Sample Turnaround</p>
+              <p className="text-xl font-extrabold text-slate-900">Fast</p>
+              <p className="text-xs text-slate-500">Project-Based Scheduling</p>
             </div>
           </div>
         </div>
