@@ -340,13 +340,14 @@ body {
 }
 
 /*
- * Jeans style cards: CMS snapshots letterbox portrait product photos inside
- * square tiles, which shows up as coloured bands. Fill the tile instead.
+ * Jeans style cards: use a landscape tile so the grid stays compact. The CMS
+ * snapshot classes (aspect-square / object-contain) are not compiled by
+ * Tailwind, so the geometry is set here.
  */
 [data-jeans-section="styles"] article img {
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 3;
   width: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
-  background-color: transparent;
+  background-color: #e9e4df;
 }
