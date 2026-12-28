@@ -2,6 +2,7 @@
 
 import { useCMS } from "@/contexts/CMSContext";
 import { resolveImageSrc } from "@/lib/imageFallback";
+import { optimizedImageSrc } from "@/lib/optimizeImageMarkup";
 import { uploadImageFile } from "@/lib/uploadImage";
 import { useState } from "react";
 
@@ -10,11 +11,13 @@ export function EditableImage({
   src,
   alt,
   className,
+  priority = false,
 }: {
   path: string;
   src: string;
   alt: string;
   className?: string;
+  priority?: boolean;
 }) {
   const { isEditMode, getValue, getDisplayValue, setValue } = useCMS();
   const display = resolveImageSrc(getDisplayValue<string>(path, src));
@@ -34,6 +37,7 @@ export function EditableImage({
   };
 
   const shown = isEditMode ? editSrc : display;
+  const renderSrc = isEditMode ? shown : optimizedImageSrc(shown, priority ? 1600 : 1080);
 
   return (
     <div
@@ -44,7 +48,14 @@ export function EditableImage({
           : undefined
       }
     >
-      <img src={shown} alt={alt} className={`block ${className ?? "h-full w-full object-cover"}`} />
+      <img
+        src={renderSrc}
+        alt={alt}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : undefined}
+        decoding="async"
+        className={`block ${className ?? "h-full w-full object-cover"}`}
+      />
       {isEditMode && (
         <div
           style={{

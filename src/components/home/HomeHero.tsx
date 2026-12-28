@@ -13,6 +13,7 @@ export default function HomeHero() {
           src="/generated/home/hero.png"
           alt="Suhu Custom apparel manufacturing"
           className="h-full w-full object-cover"
+          priority
         />
         <div className="absolute inset-0 bg-slate-900/60" />
       </div>

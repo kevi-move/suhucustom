@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { EditableImage, EditableText } from "@/components/cms";
 import { useCMS } from "@/contexts/CMSContext";
+import { resolveImageSrc } from "@/lib/imageFallback";
+import { optimizedImageSrc } from "@/lib/optimizeImageMarkup";
 
 type Review = { image: string; quote: string; author: string };
 
@@ -27,6 +29,7 @@ export default function HomeTrustSection() {
 
   const current = reviews[index] ?? DEFAULT_REVIEWS[0];
   const defaults = DEFAULT_REVIEWS[index] ?? DEFAULT_REVIEWS[0];
+  const nextReview = count > 1 ? reviews[(index + 1) % count] : null;
 
   if (!current) return null;
 
@@ -71,6 +74,16 @@ export default function HomeTrustSection() {
           )}
 
           <div className="mx-auto grid max-w-5xl items-center gap-8 px-2 sm:gap-10 sm:px-8 lg:grid-cols-2 lg:gap-14 lg:px-10">
+            {nextReview?.image ? (
+              <img
+                src={optimizedImageSrc(resolveImageSrc(nextReview.image), 1080)}
+                alt=""
+                aria-hidden="true"
+                className="hidden"
+                loading="eager"
+                decoding="async"
+              />
+            ) : null}
             <div className="order-2 lg:order-1">
               <h3 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
                 <EditableText

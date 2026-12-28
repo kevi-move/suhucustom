@@ -9,6 +9,7 @@ import { getPageContent } from "@/lib/pageContent";
 import { getCmsModeEnabled } from "@/lib/cmsMode";
 import { normalizeJeansSnapshot } from "@/lib/normalizeJeansSnapshot";
 import { normalizeMoqCopy } from "@/lib/normalizeMoqCopy";
+import { optimizeImageMarkup } from "@/lib/optimizeImageMarkup";
 import { normalizeTshirtSnapshot } from "@/lib/normalizeTshirtSnapshot";
 import { SERVICE_VISUAL_MODE } from "@/lib/serviceVisualMode";
 import { resolvePageMetadata } from "@/lib/resolvePageMetadata";
@@ -141,12 +142,14 @@ async function withServiceCms(slug: string, children: ReactNode) {
     content.mode === SERVICE_VISUAL_MODE && typeof content.autoHtml === "string"
       ? {
           ...content,
-          autoHtml: normalizeMoqCopy(
-            slug === "t-shirts"
-              ? normalizeTshirtSnapshot(content.autoHtml)
-              : slug === "jeans-denim"
-                ? normalizeJeansSnapshot(content.autoHtml)
-                : content.autoHtml,
+          autoHtml: optimizeImageMarkup(
+            normalizeMoqCopy(
+              slug === "t-shirts"
+                ? normalizeTshirtSnapshot(content.autoHtml)
+                : slug === "jeans-denim"
+                  ? normalizeJeansSnapshot(content.autoHtml)
+                  : content.autoHtml,
+            ),
           ),
         }
       : content;

@@ -338,3 +338,15 @@ body {
 .bg-slate-900 :is(p, li, span, strong, em, a):not([class]) {
   color: rgb(226 232 240);
 }
+
+/*
+ * Jeans style cards: CMS snapshots letterbox portrait product photos inside
+ * square tiles, which shows up as coloured bands. Fill the tile instead.
+ */
+[data-jeans-section="styles"] article img {
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+  background-color: transparent;
+}
