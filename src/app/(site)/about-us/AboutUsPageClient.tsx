@@ -2,6 +2,7 @@
 
 import AboutHero from "@/components/about/AboutHero";
 import AboutStory from "@/components/about/AboutStory";
+import AboutCoreValues from "@/components/about/AboutCoreValues";
 import AboutProducts from "@/components/about/AboutProducts";
 import AboutCompany from "@/components/about/AboutCompany";
 import AboutHowToWork from "@/components/about/AboutHowToWork";
@@ -35,7 +36,9 @@ export default function AboutUsPageClient({
         <AboutHero />
         {/* 2. 故事 */}
         <AboutStory />
-        {/* 3. 我们提供的服务 */}
+        {/* 3. 核心价值观 */}
+        <AboutCoreValues />
+        {/* 4. 我们提供的服务 */}
         <AboutProducts />
         {/* 4. 工厂介绍 + 员工介绍 */}
         <AboutCompany />
