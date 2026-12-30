@@ -80,7 +80,7 @@ export default function HomeCategoryNav() {
                     path={`categories.images.${item.slug}`}
                     src={defaultImage}
                     alt={item.title}
-                    className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                    className="h-full w-full scale-[1.18] object-cover transition duration-300 group-hover:scale-[1.24]"
                   />
                 </div>
                 <div className="mt-5 flex flex-1 flex-col">
